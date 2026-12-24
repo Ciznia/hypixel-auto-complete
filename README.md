@@ -1,0 +1,40 @@
+# Hypixel Auto Complete
+
+A client-side [Fabric](https://fabricmc.net) mod that completes Hypixel SkyBlock
+commands and their arguments, such as warp names and item names.
+
+> [!NOTE]
+> The project is being set up: there is no usable mod yet.
+
+## Supported versions
+
+The goal is to support every Minecraft version Hypixel supports for SkyBlock,
+starting from 26.2.
+
+## Principles
+
+- It only adds suggestions: it never sends a command for you.
+- If something fails, Minecraft's normal completion keeps working.
+
+## Development
+
+You need [Nix](https://nixos.org/download) with flakes enabled. The flake is in
+`nix/`, so commands take its path:
+
+```sh
+nix develop ./nix      # JDK, Gradle and formatters; also installs the git hooks
+nix flake check ./nix  # run every check
+```
+
+With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
+enter the folder.
+
+Commit messages follow
+[Conventional Commits](https://www.conventionalcommits.org); a git hook checks
+them.
+
+## License
+
+[MIT](LICENSE)
+
+Not affiliated with or endorsed by Hypixel or Mojang.
