@@ -9,6 +9,21 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
 
   hooks =
     {
+      rumdl-fmt = {
+        enable = true;
+        name = "rumdl fmt";
+        package = pkgs.rumdl;
+        entry = "${lib.getExe pkgs.rumdl} fmt --check";
+        types = ["markdown"];
+      };
+      rumdl-check = {
+        enable = true;
+        name = "rumdl check";
+        package = pkgs.rumdl;
+        entry = "${lib.getExe pkgs.rumdl} check";
+        types = ["markdown"];
+      };
+
       # Strips git's autosquash prefixes (lazygit fixups) so the target subject is still checked
       convco = {
         enable = true;
