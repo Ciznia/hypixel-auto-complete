@@ -1,0 +1,34 @@
+{
+  lib,
+  pkgs,
+  git-hooks,
+}:
+git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
+  # The repository root, not just this folder
+  src = ../.;
+
+  hooks =
+    {
+      # Strips git's autosquash prefixes (lazygit fixups) so the target subject is still checked
+      convco = {
+        enable = true;
+        entry = lib.mkForce (toString (pkgs.writeShellScript "convco-autosquash" ''
+          sed -E '1s/^((fixup|squash|amend)! )+//' "$1" \
+            | ${lib.getExe pkgs.convco} check --from-stdin --strip
+        ''));
+      };
+    }
+    // lib.genAttrs [
+      "alejandra"
+      "trim-trailing-whitespace"
+      "end-of-file-fixer"
+      "mixed-line-endings"
+      "check-merge-conflicts"
+      "check-case-conflicts"
+      "check-added-large-files"
+      "check-json"
+      "check-toml"
+      "check-yaml"
+      "detect-private-keys"
+    ] (_: {enable = true;});
+}
