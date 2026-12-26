@@ -1,5 +1,14 @@
 {
-  "26.2": "https://piston-meta.mojang.com/v1/packages/fee09fdb5a5345b3299abdf8c3bf3510ecbb145a/26.2.json",
-  "26.3": "https://piston-meta.mojang.com/v1/packages/8a56e718e635b6285e362744be29149f3402cc6c/26.3.json",
-  "26.4.1": "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+  "26.2": {
+    "metadata": "https://piston-meta.mojang.com/v1/packages/fee09fdb5a5345b3299abdf8c3bf3510ecbb145a/26.2.json",
+    "fabricApi": "0.161.2+26.2"
+  },
+  "26.3": {
+    "metadata": "https://piston-meta.mojang.com/v1/packages/8a56e718e635b6285e362744be29149f3402cc6c/26.3.json",
+    "fabricApi": "0.170.0+26.3"
+  },
+  "26.4.1": {
+    "metadata": "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json",
+    "fabricApi": "0.170.1+26.4.1"
+  }
 }

@@ -1,4 +1,6 @@
 import groovy.json.JsonSlurper
+import net.fabricmc.loom.task.prod.ClientProductionRunTask
+import java.time.Duration
 
 plugins {
     alias(libs.plugins.loom)
@@ -7,10 +9,10 @@ plugins {
 
 val targetVersion = providers.gradleProperty("minecraft_version").get()
 
-// Each supported version, with the URL of its immutable metadata
+// Each supported version: the URL of its immutable metadata, and the Fabric API the game test runs on
 val supportedVersions = JsonSlurper().parse(file("minecraft-versions.json")) as Map<*, *>
-val minecraftMetadata =
-    supportedVersions[targetVersion] as String?
+val target =
+    supportedVersions[targetVersion] as Map<*, *>?
         ?: error("Minecraft $targetVersion is not in minecraft-versions.json")
 
 val useDevAuth = providers.gradleProperty("devauth").isPresent
@@ -27,7 +29,7 @@ repositories {
 
 loom {
     // Skips Mojang's version list, which changes with every release and can't be locked by Nix
-    customMinecraftMetadata = minecraftMetadata
+    customMinecraftMetadata = target["metadata"] as String
 
     runs.named("client") {
         // Worlds and options don't survive going back to an older version
@@ -41,6 +43,14 @@ loom {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "hypixel-auto-complete-test"
+        enableGameTests = false
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:$targetVersion")
     implementation(libs.fabric.loader)
@@ -49,6 +59,12 @@ dependencies {
 
     // JUnit, running the tests inside Fabric, with the mixins applied
     testImplementation(libs.fabric.loader.junit)
+
+    // Only the game test needs Fabric API, not the mod
+    val fabricApi = "net.fabricmc.fabric-api:fabric-api:${target["fabricApi"]}"
+    "gametestImplementation"(fabricApi)
+    productionRuntimeMods(fabricApi)
+    productionRuntimeMods(libs.fabric.language.kotlin)
 }
 
 kotlin {
@@ -70,5 +86,23 @@ tasks {
         useJUnitPlatform()
         // Rejects a mixin that found nowhere to hook, which the game would silently skip
         systemProperty("mixin.debug.countInjections", "true")
+    }
+
+    val gametestJar =
+        register<Jar>("gametestJar") {
+            archiveClassifier = "gametest"
+            from(sourceSets["gametest"].output)
+        }
+    register<ClientProductionRunTask>("clientTest") {
+        // A jar built elsewhere, to test the released one on every version
+        val modJar = providers.gradleProperty("mod_jar").orNull
+        mods.setFrom(configurations.productionRuntimeMods, gametestJar, modJar ?: jar)
+        jvmArgs.addAll("-Xmx2G", "-Dfabric.client.gametest")
+        runDir = layout.buildDirectory.dir("run/clientTest")
+        useXVFB = false
+        // A startup failure waits forever on an error dialog
+        timeout = Duration.ofMinutes(5)
+        // Plays every time, even when nothing changed
+        outputs.upToDateWhen { false }
     }
 }
