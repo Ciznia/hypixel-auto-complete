@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<verification-metadata xmlns="https://schema.gradle.org/dependency-verification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
+  <configuration>
+    <verify-metadata>true</verify-metadata>
+    <verify-signatures>false</verify-signatures>
+    <trusted-artifacts>
+      <!-- Only DevAuth is pinned here: it handles login tokens. nix/deps.json pins what the jar is built from. -->
+      <trust group="^(?!me\.djtheredstoner$).*$" regex="true"/>
+    </trusted-artifacts>
+  </configuration>
+  <components>
+    <component group="me.djtheredstoner" name="DevAuth-common" version="1.2.2">
+      <artifact name="DevAuth-common-1.2.2.jar">
+        <sha256 value="40610a3f1e56a19cb88c330facfa49b757a87c63a08914333fc00512c9794980" origin="Same contents as the copy inside the GitHub release of DevAuth-fabric, which adds a generated fabric.mod.json"/>
+      </artifact>
+      <artifact name="DevAuth-common-1.2.2.module">
+        <sha256 value="571346351a942eafa74ff14af0c8d47490318d3fbadbf606ee25606777eb9734"/>
+      </artifact>
+      <artifact name="DevAuth-common-1.2.2.pom">
+        <sha256 value="4c9bb642cc29cb4f303ae95ef781da218c4d024537110583e6db373f859a54ad"/>
+      </artifact>
+    </component>
+    <component group="me.djtheredstoner" name="DevAuth-fabric" version="1.2.2">
+      <artifact name="DevAuth-fabric-1.2.2.jar">
+        <sha256 value="e388532cfc0d78e7d4d6c0ed1995f7c5ab17350486d86bf60ff177cce8822af1" origin="Same file as in the GitHub release"/>
+      </artifact>
+      <artifact name="DevAuth-fabric-1.2.2.module">
+        <sha256 value="5ad183cb2309653a89184807bca05227c19e0a42c8fd7550d80e6e226fc54483"/>
+      </artifact>
+      <artifact name="DevAuth-fabric-1.2.2.pom">
+        <sha256 value="06d40220e11ec9b019efb0b505f76d6836159a066904efbc4f2badb063c76930"/>
+      </artifact>
+    </component>
+  </components>
+</verification-metadata>

@@ -12,12 +12,15 @@ result-*
 # Git worktrees
 /worktrees/
 
-# Gradle
+# Gradle and Kotlin
 .gradle/
+.kotlin/
 /build/
 
-# Minecraft dev client
+# Fabric and the Minecraft dev client
+.fabric/
 /run/
+/logs/
 
 # Java crash and profiling dumps
 hs_err_*.log
