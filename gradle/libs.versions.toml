@@ -1,0 +1,17 @@
+[versions]
+loom = "1.20.2"
+kotlin = "2.5.0"
+fabric-loader = "0.20.1"
+# Must bundle the Kotlin version above
+fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
+devauth = "1.2.2"
+
+[libraries]
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-loader-junit = { module = "net.fabricmc:fabric-loader-junit", version.ref = "fabric-loader" }
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
+devauth = { module = "me.djtheredstoner:DevAuth-fabric", version.ref = "devauth" }
+
+[plugins]
+loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

@@ -24,6 +24,15 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
         types = ["markdown"];
       };
 
+      # Kotlin official style, configured in .editorconfig
+      ktlint = {
+        enable = true;
+        name = "ktlint";
+        package = pkgs.ktlint;
+        entry = "${lib.getExe pkgs.ktlint} --relative";
+        files = "\\.kts?$";
+      };
+
       # Strips git's autosquash prefixes (lazygit fixups) so the target subject is still checked
       convco = {
         enable = true;
