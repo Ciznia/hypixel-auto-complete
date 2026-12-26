@@ -22,8 +22,10 @@ You need [Nix](https://nixos.org/download) with flakes enabled. The flake is in
 `nix/`, so commands take its path:
 
 ```sh
-nix develop ./nix      # JDK, Gradle and formatters; also installs the git hooks
-nix flake check ./nix  # run every check
+nix develop ./nix                 # JDK, Gradle, linters and git hooks
+nix flake check ./nix             # every check, including the tests
+nix build ./nix                   # the mod jar, in result/
+nix run ./nix#update-deps         # after changing a dependency
 ```
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
