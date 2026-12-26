@@ -88,6 +88,7 @@ tasks {
         systemProperty("mixin.debug.countInjections", "true")
     }
 
+    // Plays the game with the mod: nix run ./nix#client-26_2-test
     val gametestJar =
         register<Jar>("gametestJar") {
             archiveClassifier = "gametest"
