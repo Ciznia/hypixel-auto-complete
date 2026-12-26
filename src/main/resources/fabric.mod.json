@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "hypixel-auto-complete",
+  "version": "${version}",
+  "name": "Hypixel Auto Complete",
+  "description": "Completes Hypixel SkyBlock commands and their arguments.",
+  "authors": ["Ciznia"],
+  "contact": {
+    "homepage": "https://github.com/Ciznia/hypixel-auto-complete",
+    "issues": "https://github.com/Ciznia/hypixel-auto-complete/issues",
+    "sources": "https://github.com/Ciznia/hypixel-auto-complete"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "io.github.ciznia.hypixelautocomplete.HypixelAutoComplete"
+      }
+    ]
+  },
+  "mixins": ["hypixel-auto-complete.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-language-kotlin": ">=1.14.4+kotlin.2.5.0",
+    "java": ">=25",
+    "minecraft": ">=26.2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "package": "io.github.ciznia.hypixelautocomplete.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CommandTreeMixin"],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
