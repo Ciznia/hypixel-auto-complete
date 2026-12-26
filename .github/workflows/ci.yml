@@ -35,6 +35,15 @@ jobs:
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ hashFiles('nix/**', 'gradle/libs.versions.toml', 'gradle.properties', '*.gradle.kts', 'minecraft-versions.json') }}
+      # Maven Central limits GitHub's shared machines (HTTP 429) when there is no cache yet.
+      # Each try keeps what it downloaded, so the next one asks for less.
+      - name: Download the locked dependencies
+        run: |
+          for wait in 30 60 120 0; do
+            nix build ./nix#default.mitmCache --no-link --keep-going && exit
+            sleep "$wait"
+          done
+          exit 1
       # Git hooks, the released jar and its unit tests
       - run: nix flake check ./nix --print-build-logs
       # Plain convco, unlike the hook: also rejects fixup!/squash!/amend! commits left unsquashed
