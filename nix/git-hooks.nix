@@ -43,6 +43,7 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
       };
     }
     // lib.genAttrs [
+      "actionlint"
       "alejandra"
       "trim-trailing-whitespace"
       "end-of-file-fixer"
