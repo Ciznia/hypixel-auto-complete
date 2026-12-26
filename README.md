@@ -16,6 +16,23 @@ starting from 26.2.
 - It only adds suggestions: it never sends a command for you.
 - If something fails, Minecraft's normal completion keeps working.
 
+## Settings
+
+The setting is `logLevel` in `config/hypixel-auto-complete.json`, in your game
+folder. It sets what goes into the game's log, `logs/latest.log`. Each level
+includes the ones above it:
+
+| Level            | Logs                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `none` (default) | one line at startup, then only warnings and errors                                              |
+| `completions`    | the completions shown while you type a command                                                  |
+| `commands`       | every command the server knows, each time you join one, such as a lobby, the hub or your island |
+
+What you type is never logged, only the command's name. Completions can contain
+player names, so have a look before you share a log.
+
+Restart the game after changing it.
+
 ## Development
 
 You need [Nix](https://nixos.org/download) with flakes enabled. The flake is in
