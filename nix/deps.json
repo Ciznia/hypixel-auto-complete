@@ -360,6 +360,197 @@
    "module": "sha256-EMQ1cszFbEDVNSRnYEWwMWh0w6TeBiVbHhJFiu9lT6I=",
    "pom": "sha256-tptoGe6JpysXoOe7indiV1Xs5/tAKXYfvNyL+X3tc6g="
   },
+  "net/fabricmc/fabric-api#fabric-advancement-api-v1/1.0.1+58719a3b9e": {
+   "jar": "sha256-wf7FVPk9hB3xGqqR6koUOhPrBlz+fRF9tRUbP+tIQP4=",
+   "pom": "sha256-s68a5GNs78c6qP8HUQXZdjyn0K/giI/t7UCCPVbeMkY="
+  },
+  "net/fabricmc/fabric-api#fabric-api-base/2.0.5+ece063239e": {
+   "jar": "sha256-AdixJc5dwIGv4wfJ5Iwjntjn/ldk/e1BiE63xQfg4nQ=",
+   "pom": "sha256-jJn38OCDUzc+3hNd35Kbku1jiV+PCN8I2uEFkzirg+s="
+  },
+  "net/fabricmc/fabric-api#fabric-api-deprecated/0.161.2+26.2": {
+   "pom": "sha256-LpV3gFiB7xpKNiup7mvd3jiij77Fkdrv5p+ASQ8rpe0="
+  },
+  "net/fabricmc/fabric-api#fabric-api-lookup-api-v1/2.0.19+11e1c9a39e": {
+   "jar": "sha256-idt68jNNuNAvMgwBrzrGBd59qrJyVGjsu+fsZWTVd4Y=",
+   "pom": "sha256-T/KbmyTZXkizdKahfN12wzTQ1T2BCi8nWmbwzeJ4rHo="
+  },
+  "net/fabricmc/fabric-api#fabric-api/0.161.2+26.2": {
+   "jar": "sha256-S+3FEGs9J6p39VosSWJJJ56AUc4gaTWn4w26LJusBA8=",
+   "pom": "sha256-pNv7DQeh3b3WshYdWeAV/T+GGrwG2J88eddnvHaYs08="
+  },
+  "net/fabricmc/fabric-api#fabric-biome-api-v1/18.0.7+c7bd5b8e9e": {
+   "jar": "sha256-PaTVXbrNStP0giGViKeTmV1pol6luPK3HrwKochSh0U=",
+   "pom": "sha256-yeHySg4zq3tFHzSPfuewbySNOdL/JYc5G7QtstB6POE="
+  },
+  "net/fabricmc/fabric-api#fabric-block-api-v1/3.1.1+53515aab9e": {
+   "jar": "sha256-1xaBjX20rYTL24jX+wPz/Y2Y3GZuaxVUF1EnyUU4ZiY=",
+   "pom": "sha256-HeRfu1L30aouzVHIlvxW3PKXKWTGDs14d+zChxne6ic="
+  },
+  "net/fabricmc/fabric-api#fabric-block-getter-api-v2/2.0.8+ec56b6019e": {
+   "jar": "sha256-MEKS7eFmotkhMQup1d0BPaDMQJ2EgM5AMMxAmJw4JEw=",
+   "pom": "sha256-LAwonrDVynMItZPPGYk7Duw4nah50CxzINSZifMTh18="
+  },
+  "net/fabricmc/fabric-api#fabric-client-gametest-api-v1/6.0.4+0f4f1dca9e": {
+   "jar": "sha256-wLVICZQ715t7odgtNdQdgWUkczxKoelFUFNrBIwcrm8=",
+   "pom": "sha256-ZoTSgfP8oihwPorEYMQCSG1tebJa/febm9BtEut69Y4="
+  },
+  "net/fabricmc/fabric-api#fabric-command-api-v2/3.1.1+00cb03469e": {
+   "jar": "sha256-pSl6HxCkvy6J7Cg4MhTASEVEhf47vYZve0YhMybZ/vI=",
+   "pom": "sha256-gGJRyFBvj1zrdQEMriVv14q4NNukZdRL/DAv80HnUlQ="
+  },
+  "net/fabricmc/fabric-api#fabric-content-registries-v0/11.3.3+37b1aa249e": {
+   "jar": "sha256-Z0qMJIUjmseD3lD56OLTq2wtsTz8YlHefgIoIdkvtvQ=",
+   "pom": "sha256-+v64yS/l6VLdCfQ8y8v6zRb1GtUmYiw8lsXQyU4ldls="
+  },
+  "net/fabricmc/fabric-api#fabric-convention-tags-v2/4.7.2+1f023a9e9e": {
+   "jar": "sha256-a7xI+85NaGzZudMD9aX1ZO5kwDTOR87cdl9nJ+QCZug=",
+   "pom": "sha256-eRn4LDSElrr9Qs6b01k+cADtRfXbVQpGAYfCeAuEx1o="
+  },
+  "net/fabricmc/fabric-api#fabric-crash-report-info-v1/1.0.6+086d547a9e": {
+   "jar": "sha256-JoLos7McIAP4ZcQTr/cxu6o6FhO3fNs0aglvLRlPxNg=",
+   "pom": "sha256-cAFuTCdZDZ+sX7zs7hcrRtOmrSxlBH1eg3K8TL1ua78="
+  },
+  "net/fabricmc/fabric-api#fabric-creative-tab-api-v1/5.0.16+6468574f9e": {
+   "jar": "sha256-isQO0JaUuLx8QyopQvD32DDdN2h5GIEczJTZrY4SZbM=",
+   "pom": "sha256-iYM6hc2E5OV/R22dbBEZ4/XJ+FjM602tFTUiOcoNFqM="
+  },
+  "net/fabricmc/fabric-api#fabric-data-attachment-api-v1/2.2.21+515ac5339e": {
+   "jar": "sha256-irCmKYgtzTO1DG1f9LUJqMWiI1URVCe+7/NaCGaQ0js=",
+   "pom": "sha256-4KbjvVHToy0dbERwCG3XPe8nWq3Cj752smt0n1ELMUU="
+  },
+  "net/fabricmc/fabric-api#fabric-data-generation-api-v1/25.6.2+c0da0b829e": {
+   "jar": "sha256-FDfC2tu6t55VdeGC5Yy8WlmN6yuIPUYsHuxqKya3uN8=",
+   "pom": "sha256-wDzBKi78jMZRO/T2JMTzJNO1Z3jWTamZDrZHlBEvC7A="
+  },
+  "net/fabricmc/fabric-api#fabric-debug-api-v1/1.0.3+c792624d9e": {
+   "jar": "sha256-XUe3/YjFTHbsXtDFT4Xg2HLKabi2WWxW+BicP39stqc=",
+   "pom": "sha256-+vFOZozyTcGwepJ6MHyxZS5AvlJGjj8EX0RL4uzhIzQ="
+  },
+  "net/fabricmc/fabric-api#fabric-dimensions-v1/5.1.13+515ac5339e": {
+   "jar": "sha256-xJqKg3/bQ0itzA+6QGkGhdbyaPecw4BaumVreJa8zWI=",
+   "pom": "sha256-EOtOBNPO4q1VNd2VXcbtIb962+daogK8pH+6qPsjHAU="
+  },
+  "net/fabricmc/fabric-api#fabric-entity-events-v1/5.0.6+06488ac19e": {
+   "jar": "sha256-fD9c6X0Hp3SYNec1FqSExbIdPznxp3DT9OzPRtDgBII=",
+   "pom": "sha256-7yuHgks2Xf2eJqdgQek83GT2v96lrxOpeQRC8YVVJ/8="
+  },
+  "net/fabricmc/fabric-api#fabric-events-interaction-v0/5.2.10+515ac5339e": {
+   "jar": "sha256-VmS6UDVzVKxF5wZ5lH3HbFJpcnVy1C9AZjxLfrGjJpo=",
+   "pom": "sha256-bB8oE2rdJWjTjB4FmxMjQ4vLYVhstlxJ08YHfrCQPBI="
+  },
+  "net/fabricmc/fabric-api#fabric-game-rule-api-v1/4.0.9+46a6d00c9e": {
+   "jar": "sha256-DkbwhN/Wt4OdE5chJIb0KcydftVzrIQXG9iRrq3FVhk=",
+   "pom": "sha256-HdbeleR+XcJvsUqY0PRpFkkwFyrh4gQKy5H3Z6e6PLo="
+  },
+  "net/fabricmc/fabric-api#fabric-gametest-api-v1/4.0.24+4a7fa0819e": {
+   "jar": "sha256-+7P2zlf22kgoDWIRvAflE9qphXZwcgqAGdsbqFx4JP4=",
+   "pom": "sha256-D90jI/n5Qf5jl9mViHbRJSYRyuHiZMEIKOy4J8hkij8="
+  },
+  "net/fabricmc/fabric-api#fabric-item-api-v1/14.5.1+c68f6cbe9e": {
+   "jar": "sha256-PhonG75yjpvEW7oSIf+ESZPQZNjLkr541151gcJLtPE=",
+   "pom": "sha256-kSBvbqzELBte5VJS+c1X3G8DJf1EbYeVQae4nNmpvRk="
+  },
+  "net/fabricmc/fabric-api#fabric-key-mapping-api-v1/2.0.6+e2bdee789e": {
+   "jar": "sha256-s/Yn+t1btpO25fE66tSO6T27amT4uz2Co3gtL8xsXJk=",
+   "pom": "sha256-afa7AKcpoFwfgL1o7tBqmFQ+LZIN+8WlrB25/7o8Yuk="
+  },
+  "net/fabricmc/fabric-api#fabric-lifecycle-events-v1/4.1.5+29b6eb019e": {
+   "jar": "sha256-MhGgzq+HNw7NSgCAYd8DafhcyLEYYgiSMzhQmygFroQ=",
+   "pom": "sha256-q/95hAu4OO7pdoqI5LM6rGvgZ7amy1fkLLVqKl9Oq4U="
+  },
+  "net/fabricmc/fabric-api#fabric-loot-api-v3/3.0.18+06488ac19e": {
+   "jar": "sha256-PbYNgkXU754CootHSephObxVIFvTctu0KPBUsnBv5h4=",
+   "pom": "sha256-/kbqnhjaZE89fEBtcThWhUFDKpeF70AionPsm/PQhqQ="
+  },
+  "net/fabricmc/fabric-api#fabric-menu-api-v1/2.0.19+086d547a9e": {
+   "jar": "sha256-zTnNJkqV59lKr2p8ZeaP8pWObl6t/ov7EK5oo3grdmU=",
+   "pom": "sha256-FUUOD0Md33pAhWUbuevvFRRF9oh0Xq2XigKaWKqd8HU="
+  },
+  "net/fabricmc/fabric-api#fabric-message-api-v1/7.1.0+ee5cf7869e": {
+   "jar": "sha256-d3nIX0sR+ELc4VvMxlsLzMHE0TqYhlj2wm87I3etZxA=",
+   "pom": "sha256-i4K4bC/gbGIA9DtofYNpaeqtN5pEZkF467q4hc8dCZ0="
+  },
+  "net/fabricmc/fabric-api#fabric-model-loading-api-v1/8.0.18+c80601bb9e": {
+   "jar": "sha256-1fgdO/qRimMwAnMY/jXm/Elslra5E9cPnZ1AcHcPbfM=",
+   "pom": "sha256-86UCMEV3UkxPtidYj3QCJlqTu5tkn0V6aubMGS/NnA8="
+  },
+  "net/fabricmc/fabric-api#fabric-networking-api-v1/6.3.6+7c7bbfe49e": {
+   "jar": "sha256-zVJklE2L0eRUXxFWJDqU14yqzhjZIWXaBjPsB9F0zpA=",
+   "pom": "sha256-Tufkha2iMzxwPEfo2Sc4Li2dO9R/TH4qjFYtS/xHkd8="
+  },
+  "net/fabricmc/fabric-api#fabric-object-builder-api-v1/24.1.3+6fcd5f039e": {
+   "jar": "sha256-VKPnVzc0059kl+5aBuuANYHXhyyg6pINFnOnZPF+mPc=",
+   "pom": "sha256-tSvknTUr+AtPM0dAfwUpAJme3tnZVcaK598vvQ9U+Ok="
+  },
+  "net/fabricmc/fabric-api#fabric-particles-v1/5.0.21+d1756aa99e": {
+   "jar": "sha256-FluJ3VQJiCYHtYY0dTaa+DTxR7Y84IG+e44waFl/aeY=",
+   "pom": "sha256-3zYiWQCtHAWG42b06Rie5LniyPwLm1L54AAVEKVHd9M="
+  },
+  "net/fabricmc/fabric-api#fabric-permission-api-v1/1.0.7+42def1f39e": {
+   "jar": "sha256-yAIrgRfYqeahcKshZydXZF++5PYIYEicu5WbUhIxJkg=",
+   "pom": "sha256-Xzi1yRpd2GovpYVpNwGOuEYQiMqir419kBOWrEPc9ro="
+  },
+  "net/fabricmc/fabric-api#fabric-recipe-api-v1/9.0.24+11e1c9a39e": {
+   "jar": "sha256-KSy15rUMG/FkWogongsa7GMtKo8qPwUwt4ZelYtxXyU=",
+   "pom": "sha256-Op2Ii4gVpcgCxehYm2Apd/oqG4La6IKv5yJ68Z+sBeI="
+  },
+  "net/fabricmc/fabric-api#fabric-registry-sync-v0/7.1.3+c7bd5b8e9e": {
+   "jar": "sha256-Nk8S/rU151oPw1UYjkThBnCs2xxHyGRUbp/t7H1YZtA=",
+   "pom": "sha256-GZryPg1UhA6YTHejFoCHcgegPcl9cUul998lMgRsQ7Y="
+  },
+  "net/fabricmc/fabric-api#fabric-renderer-api-v1/14.1.5+2b0d8a229e": {
+   "jar": "sha256-uju4luReTbNNEYmI1vEqNXjGO4PC/UKJusrZwPD2x64=",
+   "pom": "sha256-EfPTkZrKXbdH5+144MwdDgP2S3UEJuBEn5p2VtSai9g="
+  },
+  "net/fabricmc/fabric-api#fabric-renderer-indigo/9.1.5+2b0d8a229e": {
+   "jar": "sha256-GGMSarq6rA9Vdsq56fbDojou4I0Btz1KLtxeIM56ee4=",
+   "pom": "sha256-GHsAPVcnyNiuhUczecIAe7GPsOd/TNuySM0iqdafV20="
+  },
+  "net/fabricmc/fabric-api#fabric-rendering-fluids-v1/6.0.5+06488ac19e": {
+   "jar": "sha256-FDMfuaEUcS+7rhRb9QqkFhUmnVAtG554s8EroavtRig=",
+   "pom": "sha256-Fm/I5YK7mG3csCY+z0oR9akCEYqxTaFt+3tHYdgEiPA="
+  },
+  "net/fabricmc/fabric-api#fabric-rendering-v1/25.3.4+515ac5339e": {
+   "jar": "sha256-iSegPbKUJl0yqjPaBHl6pvlXKJV0NqLjK7nh/JZ3UlM=",
+   "pom": "sha256-Dfb8XQGy+8VJL1/6Oiaj1/dTGLhgwUAPox7tL7MwOT0="
+  },
+  "net/fabricmc/fabric-api#fabric-resource-conditions-api-v1/6.1.1+10e9a28b9e": {
+   "jar": "sha256-Sn24hszQhFbO+wXQqM6/ovaFtHTvuLCBMtKQulgrHIs=",
+   "pom": "sha256-ni+qo41g1D4Z+ONDnaNALvc/kM099fpF4paL1l+KqnA="
+  },
+  "net/fabricmc/fabric-api#fabric-resource-loader-v0/3.3.21+4fc5413f9e": {
+   "jar": "sha256-LAt8JFE2SKJddO7P7gF8apN8A4mpd7jx2WJJX/pwOoQ=",
+   "pom": "sha256-kVqvLWoEtbF57e5J6Og0ppwnbK+Me0aYkEVFVhKeWWQ="
+  },
+  "net/fabricmc/fabric-api#fabric-resource-loader-v1/2.0.14+ae00412c9e": {
+   "jar": "sha256-J1aatHidFGFmT0V+Y+kEMo+4lpvaPeGglEtJr5ePMQM=",
+   "pom": "sha256-z58IEDTVeV+FCU9esn0Z/P8xHoFMpQL2YSEMO06/BuY="
+  },
+  "net/fabricmc/fabric-api#fabric-screen-api-v1/5.2.2+5087f8249e": {
+   "jar": "sha256-nbYgzX7Z3gUqekerGt1Qwa3MOq2qmHnqVjHZA9lwj7Q=",
+   "pom": "sha256-ILEkPOS8xXszEE0Eda6oIhpc1qYOQYeQMvGd+cE0Dl8="
+  },
+  "net/fabricmc/fabric-api#fabric-serialization-api-v1/2.0.5+11a26f319e": {
+   "jar": "sha256-ysISd3P7Cy1fhZARyuTTUH0vVe/Qxs8Gnx0UchrTP/E=",
+   "pom": "sha256-I/Peb/FDEV3e2K07LZptff8zTEnMGgTacyQj8kR0loU="
+  },
+  "net/fabricmc/fabric-api#fabric-sound-api-v1/2.0.6+11a26f319e": {
+   "jar": "sha256-OoW9/Y9Pxv0djD4njV/xn+l1ktTcyVL8aJQikSbrzkU=",
+   "pom": "sha256-g7CNyfUPSIA6HLSUC5VU2UfRlw931BAuQosaSe7ueLE="
+  },
+  "net/fabricmc/fabric-api#fabric-tag-api-v1/2.1.5+515ac5339e": {
+   "jar": "sha256-Pmd7Xd8gcspcwLr/MMKowBX7Ory2Rq2vktcc745IeL8=",
+   "pom": "sha256-IYEofxNK5GteV9nYseyUOCAhY7DV7HsT5CREmq2ACWM="
+  },
+  "net/fabricmc/fabric-api#fabric-transfer-api-v1/8.0.14+11dbb7d79e": {
+   "jar": "sha256-H5VhD6kJVjvS+teOVX9jrfnl9C03xpo53k4p+KCGZjg=",
+   "pom": "sha256-s3NKIh1/ufCJYcME5X4TF9KodT46x0YQM2Np68YCesQ="
+  },
+  "net/fabricmc/fabric-api#fabric-transitive-access-wideners-v1/8.1.5+67c847259e": {
+   "jar": "sha256-xN1GqasQv0ovMoIkwfdPeAkdWu3AIiKPhd4f4ucXLzw=",
+   "pom": "sha256-nfecNiSFiLoba4fkr0IlP8m7jJWFABjNSKSOR+doO7s="
+  },
   "net/fabricmc/fabric-loom#net.fabricmc.fabric-loom.gradle.plugin/1.20.2": {
    "pom": "sha256-FTVq6HZ3RavoiwCtUl1ukRIe2Q+p5sUNEwDAA2l10Sk="
   },
