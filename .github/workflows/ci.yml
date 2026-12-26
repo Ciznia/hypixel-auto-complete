@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  # The PR head rather than GitHub's merge commit, so every job sees the same code
+  REF: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      versions: ${{ steps.versions.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REF }}
+          # Full history for convco
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v32
+      # The whole Nix store as one entry: the mod's locked downloads are hundreds of store
+      # paths, and caching each on its own runs into GitHub's rate limit
+      # No restore from an older entry, here or for Gradle: each new one would keep the old files
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ hashFiles('nix/**', 'gradle/libs.versions.toml', 'gradle.properties', '*.gradle.kts', 'minecraft-versions.json') }}
+      # Git hooks, the released jar and its unit tests
+      - run: nix flake check ./nix --print-build-logs
+      # Plain convco, unlike the hook: also rejects fixup!/squash!/amend! commits left unsquashed
+      - name: Conventional commits
+        run: nix shell --inputs-from ./nix nixpkgs#convco --command convco check
+      - name: Export the released jar
+        run: nix copy --to "file://$PWD/jar" ./nix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jar
+          path: jar
+      - id: versions
+        run: echo "versions=$(jq --compact-output keys minecraft-versions.json)" >> "$GITHUB_OUTPUT"
+
+  minecraft:
+    name: Minecraft ${{ matrix.version }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.check.outputs.versions) }}
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REF }}
+      - uses: cachix/install-nix-action@v32
+      # Minecraft, its assets and the libraries
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/fabric-loom
+          key: gradle-${{ matrix.version }}-${{ hashFiles('*.gradle.kts', 'gradle.properties', 'gradle/libs.versions.toml', 'minecraft-versions.json') }}
+      - name: Build and unit tests
+        run: nix develop ./nix --command gradle build -Pminecraft_version="$VERSION"
+      - uses: actions/download-artifact@v8
+        with:
+          name: jar
+          path: jar
+      # The jar from `check`, built for the oldest version, playing on this one
+      - name: Game test
+        run: |
+          nix copy --from "file://$PWD/jar" --all --no-check-sigs
+          nix run "./nix#client-${VERSION//./_}-test"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: game-test-${{ matrix.version }}
+          path: |
+            build/run/clientTest/logs
+            build/run/clientTest/crash-reports
+            build/run/clientTest/screenshots
+          if-no-files-found: ignore
+
+  # The one check `main` requires, whatever versions the matrix holds
+  ci:
+    name: CI
+    needs: [check, minecraft]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: jq --exit-status 'all(.[]; .result == "success")' <<< "$NEEDS"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
