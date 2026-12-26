@@ -16,6 +16,8 @@
   }: let
     inherit (nixpkgs) lib;
 
+    minecraftVersions = lib.attrNames (lib.importJSON ../minecraft-versions.json);
+
     # Hands every output the same pkgs, toolchain and git hooks
     eachSystem = f:
       lib.genAttrs ["x86_64-linux"] (system: let
@@ -39,6 +41,9 @@
   in {
     packages = eachSystem (args: {default = packageFor args;});
 
+    # For each version, 26_2 and so on (a dot would need quoting):
+    # client-26_2       the game with the mod
+    # client-26_2-auth  the same, logged in through DevAuth
     apps = eachSystem ({
         pkgs,
         jdk,
@@ -50,17 +55,27 @@
           program = lib.getExe drv;
         };
         package = packageFor args;
-      in {
-        # Rewrites nix/deps.json; needed after any dependency or Minecraft version change
-        update-deps = app (pkgs.writeShellApplication {
-          name = "update-deps";
-          runtimeInputs = [pkgs.git];
-          text = ''
-            cd "$(git rev-parse --show-toplevel)"
-            exec ${package.mitmCache.updateScript}
-          '';
+
+        appsFor = version: let
+          suffix = lib.replaceStrings ["."] ["_"] version;
+          client = name: auth: import ./client.nix {inherit lib pkgs jdk gradle name version auth;};
+        in {
+          "client-${suffix}" = app (client "client-${suffix}" false);
+          "client-${suffix}-auth" = app (client "client-${suffix}-auth" true);
+        };
+      in
+        lib.mergeAttrsList (map appsFor minecraftVersions)
+        // {
+          # Rewrites nix/deps.json; needed after any dependency or Minecraft version change
+          update-deps = app (pkgs.writeShellApplication {
+            name = "update-deps";
+            runtimeInputs = [pkgs.git];
+            text = ''
+              cd "$(git rev-parse --show-toplevel)"
+              exec ${package.mitmCache.updateScript}
+            '';
+          });
         });
-      });
 
     checks = eachSystem ({gitHooks, ...} @ args: {
       git-hooks = gitHooks;
