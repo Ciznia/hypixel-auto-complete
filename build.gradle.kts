@@ -9,7 +9,7 @@ plugins {
 
 val targetVersion = providers.gradleProperty("minecraft_version").get()
 
-// Each supported version: the URL of its immutable metadata, and the Fabric API the game test runs on
+// Each supported version: the URL of its immutable metadata, and the Fabric API to build and test with
 val supportedVersions = JsonSlurper().parse(file("minecraft-versions.json")) as Map<*, *>
 val target =
     supportedVersions[targetVersion] as Map<*, *>?
@@ -51,19 +51,19 @@ fabricApi {
     }
 }
 
+val fabricApiModule = "net.fabricmc.fabric-api:fabric-api:${target["fabricApi"]}"
+
 dependencies {
     minecraft("com.mojang:minecraft:$targetVersion")
     implementation(libs.fabric.loader)
+    implementation(fabricApiModule)
     implementation(libs.fabric.language.kotlin)
     if (useDevAuth) runtimeOnly(libs.devauth)
 
     // JUnit, running the tests inside Fabric, with the mixins applied
     testImplementation(libs.fabric.loader.junit)
 
-    // Only the game test needs Fabric API, not the mod
-    val fabricApi = "net.fabricmc.fabric-api:fabric-api:${target["fabricApi"]}"
-    "gametestImplementation"(fabricApi)
-    productionRuntimeMods(fabricApi)
+    productionRuntimeMods(fabricApiModule)
     productionRuntimeMods(libs.fabric.language.kotlin)
 }
 

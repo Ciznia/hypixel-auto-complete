@@ -3,6 +3,9 @@
 A client-side [Fabric](https://fabricmc.net) mod that completes Hypixel SkyBlock
 commands and their arguments, such as warp names and item names.
 
+It needs [Fabric API](https://modrinth.com/mod/fabric-api) and
+[Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
+
 > [!NOTE]
 > The project is being set up: there is no usable mod yet.
 
@@ -18,6 +21,10 @@ starting from 26.2.
 
 ## Settings
 
+`/autocomplete loglevel <level>` changes the log level at once and saves it.
+Without a level, it shows the current one. The command stays on your side: the
+server never sees it.
+
 The setting is `logLevel` in `config/hypixel-auto-complete.json`, in your game
 folder. It sets what goes into the game's log, `logs/latest.log`. Each level
 includes the ones above it:
@@ -30,8 +37,6 @@ includes the ones above it:
 
 What you type is never logged, only the command's name. Completions can contain
 player names, so have a look before you share a log.
-
-Restart the game after changing it.
 
 ## Development
 

@@ -7,6 +7,10 @@
     "fabric-client-gametest": [
       {
         "adapter": "kotlin",
+        "value": "io.github.ciznia.hypixelautocomplete.SettingsGameTest"
+      },
+      {
+        "adapter": "kotlin",
         "value": "io.github.ciznia.hypixelautocomplete.CompletionGameTest"
       }
     ]
