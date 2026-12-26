@@ -44,6 +44,7 @@
     # For each version, 26_2 and so on (a dot would need quoting):
     # client-26_2       the game with the mod
     # client-26_2-auth  the same, logged in through DevAuth
+    # client-26_2-test  the game test, without a window
     apps = eachSystem ({
         pkgs,
         jdk,
@@ -62,6 +63,10 @@
         in {
           "client-${suffix}" = app (client "client-${suffix}" false);
           "client-${suffix}-auth" = app (client "client-${suffix}-auth" true);
+          "client-${suffix}-test" = app (import ./client-test.nix {
+            inherit lib pkgs jdk gradle version package;
+            name = "client-${suffix}-test";
+          });
         };
       in
         lib.mergeAttrsList (map appsFor minecraftVersions)
