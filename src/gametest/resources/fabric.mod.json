@@ -11,10 +11,15 @@
       },
       {
         "adapter": "kotlin",
+        "value": "io.github.ciznia.hypixelautocomplete.SettingsScreenGameTest"
+      },
+      {
+        "adapter": "kotlin",
         "value": "io.github.ciznia.hypixelautocomplete.CompletionGameTest"
       }
     ]
   },
+  "mixins": ["hypixel-auto-complete-test.mixins.json"],
   "depends": {
     "hypixel-auto-complete": "*"
   }

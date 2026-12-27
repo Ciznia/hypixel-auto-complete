@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "io.github.ciznia.hypixelautocomplete.test.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["TooltipMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

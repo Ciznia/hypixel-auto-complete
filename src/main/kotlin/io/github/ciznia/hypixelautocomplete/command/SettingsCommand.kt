@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import io.github.ciznia.hypixelautocomplete.HypixelAutoComplete
 import io.github.ciznia.hypixelautocomplete.config.LogLevel
+import io.github.ciznia.hypixelautocomplete.screen.SettingsScreen
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
@@ -13,8 +14,13 @@ import net.minecraft.network.chat.Component
 object SettingsCommand {
     fun register() =
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
-            dispatcher.register(literal("autocomplete").then(logLevel()))
+            dispatcher.register(literal("autocomplete").executes { openSettings() }.then(logLevel()))
         }
+
+    private fun openSettings(): Int {
+        SettingsScreen.openAfterChat()
+        return Command.SINGLE_SUCCESS
+    }
 
     private fun logLevel(): LiteralArgumentBuilder<FabricClientCommandSource> {
         val command = literal("loglevel").executes { reply(it.source, "Log level: ${HypixelAutoComplete.config.logLevel.id}") }
