@@ -7,12 +7,20 @@ It needs [Fabric API](https://modrinth.com/mod/fabric-api) and
 [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin).
 
 > [!NOTE]
-> The project is being set up: there is no usable mod yet.
+> The mod is in development: there is no release yet.
 
 ## Supported versions
 
 The goal is to support every Minecraft version Hypixel supports for SkyBlock,
 starting from 26.2.
+
+## Completions
+
+| Command           | Completes                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `/warp`, `/warps` | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type |
+
+Commands of other servers keep their own completions.
 
 ## Principles
 
