@@ -9,7 +9,7 @@ plugins {
 
 val targetVersion = providers.gradleProperty("minecraft_version").get()
 
-// Each supported version: the URL of its immutable metadata, and the Fabric API to build and test with
+// Each supported version: the URL of its immutable metadata, and the Fabric API and Mod Menu to build and test with
 val supportedVersions = JsonSlurper().parse(file("minecraft-versions.json")) as Map<*, *>
 val target =
     supportedVersions[targetVersion] as Map<*, *>?
@@ -24,6 +24,12 @@ repositories {
             maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1") { name = "DevAuth" }
         }
         filter { includeGroup("me.djtheredstoner") }
+    }
+    exclusiveContent {
+        forRepository {
+            maven("https://maven.terraformersmc.com/releases") { name = "TerraformersMC" }
+        }
+        filter { includeGroup("com.terraformersmc") }
     }
 }
 
@@ -52,11 +58,14 @@ fabricApi {
 }
 
 val fabricApiModule = "net.fabricmc.fabric-api:fabric-api:${target["fabricApi"]}"
+val modMenuModule = "com.terraformersmc:modmenu:${target["modMenu"]}"
 
 dependencies {
     minecraft("com.mojang:minecraft:$targetVersion")
     implementation(libs.fabric.loader)
     implementation(fabricApiModule)
+    // Optional for players. Not transitive: it would bring its own Fabric API
+    implementation(modMenuModule) { isTransitive = false }
     implementation(libs.fabric.language.kotlin)
     if (useDevAuth) runtimeOnly(libs.devauth)
 
@@ -64,6 +73,7 @@ dependencies {
     testImplementation(libs.fabric.loader.junit)
 
     productionRuntimeMods(fabricApiModule)
+    productionRuntimeMods(modMenuModule) { isTransitive = false }
     productionRuntimeMods(libs.fabric.language.kotlin)
 }
 

@@ -21,7 +21,9 @@ starting from 26.2.
 
 ## Settings
 
-`/autocomplete` opens the settings screen. Changes apply at once and are saved.
+`/autocomplete` opens the settings screen. With
+[Mod Menu](https://modrinth.com/mod/modmenu), which is optional, you can also
+open it from the mod list. Changes apply at once and are saved.
 
 `/autocomplete loglevel <level>` changes the log level without opening the
 screen. Without a level, it shows the current one. These commands stay on your

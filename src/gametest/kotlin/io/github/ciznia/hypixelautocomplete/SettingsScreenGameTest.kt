@@ -1,10 +1,13 @@
 package io.github.ciznia.hypixelautocomplete
 
+import com.terraformersmc.modmenu.api.ModMenuApi
 import io.github.ciznia.hypixelautocomplete.config.LogLevel
 import io.github.ciznia.hypixelautocomplete.screen.SettingsScreen
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
 import net.fabricmc.loader.api.FabricLoader
+import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.TitleScreen
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.math.abs
@@ -15,7 +18,7 @@ object SettingsScreenGameTest : FabricClientGameTest {
 
     private val file = FabricLoader.getInstance().configDir.resolve("hypixel-auto-complete.json")
 
-    /** Opens the settings from the chat and changes the log level by clicking. */
+    /** Opens the settings from the chat, then from Mod Menu, and changes the log level by clicking. */
     override fun runTest(context: ClientGameTestContext) {
         context.worldBuilder().create().use {
             context.runCommand("autocomplete loglevel none")
@@ -27,6 +30,21 @@ object SettingsScreenGameTest : FabricClientGameTest {
             context.clickButton("Done")
             context.waitForScreen(null)
         }
+
+        context.waitForScreen(TitleScreen::class.java)
+        context.setScreen { ModMenuApi.createModsScreen(TitleScreen()) }
+        val mods = context.computeOnClient<Screen, RuntimeException> { it.gui.screen()!! }
+        // The mod is the first of the list, so Mod Menu has already selected it
+        context.clickButton("Configure...")
+        context.waitForScreen(SettingsScreen::class.java)
+        context.clickButton("Log level: completions")
+        context.waitForSaved(LogLevel.COMMANDS)
+        context.clickButton("Done")
+        // Back to the mod list it came from
+        context.waitForScreen(mods.javaClass)
+        context.takeScreenshot("mod-menu")
+        // Where every test must end
+        context.setScreen { TitleScreen() }
     }
 
     /** Goes from `none` to `completions`, once around, with one click at each scale. */
