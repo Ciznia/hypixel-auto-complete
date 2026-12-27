@@ -13,6 +13,9 @@ pkgs.writeShellApplication {
   runtimeInputs = [gradle pkgs.git];
   text = ''
     cd "$(git rev-parse --show-toplevel)"
+    # The folder this is run from decides, not the one the flake is in
+    branch=$(git branch --show-current)
+    echo "Starting $PWD (''${branch:-no branch})"
     export JAVA_HOME=${jdk.home}
     export LD_LIBRARY_PATH=${lib.makeLibraryPath (import ./libraries.nix pkgs)}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
     # WSL: lets Vulkan reach the Windows GPU, which 26.4 and later can use. OpenGL, for
