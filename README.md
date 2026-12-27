@@ -21,9 +21,11 @@ starting from 26.2.
 
 ## Settings
 
-`/autocomplete loglevel <level>` changes the log level at once and saves it.
-Without a level, it shows the current one. The command stays on your side: the
-server never sees it.
+`/autocomplete` opens the settings screen. Changes apply at once and are saved.
+
+`/autocomplete loglevel <level>` changes the log level without opening the
+screen. Without a level, it shows the current one. These commands stay on your
+side: the server never sees them.
 
 The setting is `logLevel` in `config/hypixel-auto-complete.json`, in your game
 folder. It sets what goes into the game's log, `logs/latest.log`. Each level

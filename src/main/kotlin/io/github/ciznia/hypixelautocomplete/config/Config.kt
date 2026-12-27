@@ -21,6 +21,9 @@ enum class LogLevel {
 
     /** How players write it, in the settings file and in commands. */
     val id = name.lowercase()
+
+    /** The level after this one, back to the first after the last. */
+    fun next() = entries[(ordinal + 1) % entries.size]
 }
 
 data class Config(
