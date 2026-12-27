@@ -16,6 +16,10 @@
       {
         "adapter": "kotlin",
         "value": "io.github.ciznia.hypixelautocomplete.CompletionGameTest"
+      },
+      {
+        "adapter": "kotlin",
+        "value": "io.github.ciznia.hypixelautocomplete.WarpGameTest"
       }
     ]
   },
