@@ -16,9 +16,10 @@ starting from 26.2.
 
 ## Completions
 
-| Command           | Completes                                                                                                              |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `/warp`, `/warps` | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type |
+| Command                 | Completes                                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `/warp`, `/warps`       | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type             |
+| `/gfs`, `/getfromsacks` | the items that fit in the sacks, found by any word of their name or by their ID, then an amount, up to what fits in your inventory |
 
 Commands of other servers keep their own completions.
 

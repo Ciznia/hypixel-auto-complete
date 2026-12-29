@@ -3,11 +3,23 @@ package io.github.ciznia.hypixelautocomplete.platform
 import com.mojang.brigadier.tree.ArgumentCommandNode
 import com.mojang.brigadier.tree.CommandNode
 import com.mojang.brigadier.tree.LiteralCommandNode
+import io.github.ciznia.hypixelautocomplete.completion.Completion
+import io.github.ciznia.hypixelautocomplete.completion.SackItems
 import io.github.ciznia.hypixelautocomplete.completion.Warps
 
 /** Receives every command the server declares, before Minecraft stores it. */
 object CommandTree {
-    private val completions: Map<String, (String) -> List<String>> = mapOf("warp" to Warps::complete, "warps" to Warps::complete)
+    private val completions: Map<String, (String) -> Completion> =
+        mapOf(
+            "warp" to ::completeWarp,
+            "warps" to ::completeWarp,
+            "gfs" to ::completeSackItem,
+            "getfromsacks" to ::completeSackItem,
+        )
+
+    private fun completeWarp(typed: String) = Completion(Warps.complete(typed))
+
+    private fun completeSackItem(typed: String) = SackItems.complete(typed, ::freeSpace)
 
     @JvmStatic
     fun <S> adapt(node: CommandNode<S>): CommandNode<S> =
@@ -32,12 +44,18 @@ object CommandTree {
     private fun <S> replaceSuggestions(
         node: CommandNode<S>,
         argument: ArgumentCommandNode<S, *>,
-        complete: (String) -> List<String>,
+        complete: (String) -> Completion,
     ): CommandNode<S> {
         val suggesting =
             argument.createBuilder().suggests { _, builder ->
-                complete(builder.remaining).forEach(builder::suggest)
-                builder.buildFuture()
+                val completion =
+                    guarded("Command completion", fallback = Completion(emptyList())) { complete(builder.remaining) }
+                val shown = builder.createOffset(builder.start + completion.start)
+                completion.suggestions.forEach { suggestion ->
+                    // Given as a number, an amount is sorted by its value: 64 before 160
+                    suggestion.toIntOrNull()?.let(shown::suggest) ?: shown.suggest(suggestion)
+                }
+                shown.buildFuture()
             }
         return node.createBuilder().then(suggesting).build()
     }

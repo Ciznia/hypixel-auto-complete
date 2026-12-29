@@ -1,0 +1,710 @@
+# What fits in the sacks: its ID, then what to suggest for it, in lowercase.
+#
+# That is its name, except for two items named like the ID of another one, which get their own ID:
+# "enchanted melon" is the name of the block, but the ID of the slice.
+#
+# IDs: https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO (constants/sacks.json),
+# Copyright (c) 2020 Moulberry, MIT License.
+# Names: https://api.hypixel.net/v2/resources/skyblock/items, or the repository above.
+absolute_ender_pearl absolute ender pearl
+log_2 acacia log
+sapling:4 acacia sapling
+agarimoo_tongue agarimoo tongue
+agatha_coupon agatha's coupon
+starlyn_prize agatha's prize
+aggourdian aggourdian
+all_in_aloe all-in aloe
+alligator_skin alligator skin
+red_rose:2 allium
+ancient_claw ancient claw
+golem_poppy ancient rose
+apple apple
+arachne_fragment arachne fragment
+arachne_keeper_fragment arachne's calling
+architect_first_draft architect's first draft
+ascension_rope ascension rope
+ashwreath ashwreath
+red_rose:3 azure bluet
+bamboo bamboo
+minnow_bait basic bait
+bezos bezos
+giant_fragment_bigfoot bigfoot's bola
+biofuel biofuel
+log:2 birch log
+sapling:2 birch sapling
+blastberry blastberry
+blaze_ashes blaze ashes
+blaze_powder blaze powder
+blaze_rod blaze rod
+blaze_rod_distillate blaze rod distillate
+blessed_bait blessed bait
+blessed_frog_bronze blessed frog bronze
+blessed_frog_silver blessed frog silver
+blobfish_bronze blobfish bronze
+blobfish_silver blobfish silver
+goblin_egg_blue blue goblin egg
+red_rose:1 blue orchid
+blue_ring blue ring
+blue_shark_tooth blue shark tooth
+bob_omb bob-omb
+bone bone
+bonzo_fragment bonzo fragment
+botroot botroot
+box_of_seeds box of seeds
+brittle_powder brittle powder
+broken_radar broken radar
+bronze_bowl bronze bowl
+brown_mushroom brown mushroom
+bullfrog_bronze bullfrog bronze
+bullfrog_silver bullfrog silver
+burning_eye burning eye
+busted_belt_buckle busted belt buckle
+vinyl_buzzin_beats buzzin' beats vinyl
+cactus cactus
+cactus_flower cactus flower
+ink_sack:2 cactus green
+can_of_worms can of worms
+cane_knot cane knot
+carnival_ticket carnival ticket
+carrot_item carrot
+carrot_bait carrot bait
+carrot_zest carrot zest
+cave_frog_bronze cave frog bronze
+cave_frog_silver cave frog silver
+cheesebite cheesebite
+chili_pepper chili pepper
+chloronite chloronite
+chocoberry chocoberry
+choconut choconut
+chorus_fruit chorus fruit
+chum chum
+vinyl_cicada_symphony cicada symphony vinyl
+cindershade cindershade
+clay_ball clay ball
+coal coal
+coalroot coalroot
+cobblestone cobblestone
+ink_sack:3 cocoa beans
+common_bait common bait
+common_frog_bronze common frog bronze
+common_frog_silver common frog silver
+compact_ooze compact ooze
+compacted_moonflower compacted moonflower
+compacted_sunflower compacted sunflower
+compacted_wild_rose compacted wild rose
+compost compost
+concentrated_stone concentrated stone
+condensed_water_lily condensed lily pad
+console_panel console panel
+control_switch control switch
+copper_ingot copper ingot
+corleonite corleonite
+cornucopia cornucopia
+corrupted_bait corrupted bait
+corrupted_fragment corrupted fragment
+creambloom creambloom
+vinyl_cricket_choir cricket choir vinyl
+cropie cropie
+crude_gabagool crude gabagool
+crystal_fragment crystal fragment
+crystalized_moonlight crystalized moonlight
+cup_of_blood cup of blood
+yellow_flower dandelion
+dark_candy dark candy
+log_2:1 dark oak log
+sapling:5 dark oak sapling
+dead_plant dead plant
+dungeon_decoy decoy
+deep_root deep root
+deepfries deepfries
+derelict_ashe derelict ashe
+designer_coffee_beans designer coffee beans
+devourer devourer
+diamond diamond
+digested_mushrooms digested mushrooms
+dirty_fingernails dirty fingernails
+do_not_eat_shroom do-not-eat-shroom
+dung dung
+dungeon_chest_key dungeon chest key
+duskbloom duskbloom
+dustgrain dustgrain
+vinyl_dynamites dynamites vinyl
+vinyl_earthworm_ensemble earthworm ensemble vinyl
+ectoplasm ectoplasm
+egg egg
+electron_transmitter electron transmitter
+emerald emerald
+diver_fragment emperor's skull
+enchanted_acacia_log enchanted acacia log
+enchanted_ancient_claw enchanted ancient claw
+enchanted_baked_potato enchanted baked potato
+enchanted_birch_log enchanted birch log
+enchanted_blaze_powder enchanted blaze powder
+enchanted_blaze_rod enchanted blaze rod
+enchanted_bone enchanted bone
+enchanted_bone_block enchanted bone block
+enchanted_bread enchanted bread
+enchanted_brown_mushroom enchanted brown mushroom
+enchanted_huge_mushroom_1 enchanted brown mushroom block
+enchanted_cactus enchanted cactus
+enchanted_cactus_green enchanted cactus green
+enchanted_carrot enchanted carrot
+enchanted_charcoal enchanted charcoal
+enchanted_clay_block enchanted clay
+enchanted_clay_ball enchanted clay ball
+enchanted_coal enchanted coal
+enchanted_coal_block enchanted coal block
+enchanted_cobblestone enchanted cobblestone
+enchanted_cocoa enchanted cocoa beans
+enchanted_cooked_fish enchanted cooked cod
+enchanted_cooked_mutton enchanted cooked mutton
+enchanted_grilled_pork enchanted cooked porkchop
+enchanted_cooked_pufferfish enchanted cooked pufferfish
+enchanted_cooked_rabbit enchanted cooked rabbit
+enchanted_cooked_salmon enchanted cooked salmon
+enchanted_cooked_tropical_fish enchanted cooked tropical fish
+enchanted_cookie enchanted cookie
+enchanted_copper_block enchanted copper block
+enchanted_copper_ingot enchanted copper ingot
+enchanted_dandelion enchanted dandelion
+enchanted_dark_oak_log enchanted dark oak log
+enchanted_diamond enchanted diamond
+enchanted_diamond_block enchanted diamond block
+enchanted_egg enchanted egg
+enchanted_emerald enchanted emerald
+enchanted_emerald_block enchanted emerald block
+enchanted_endstone enchanted end stone
+enchanted_ender_pearl enchanted ender pearl
+enchanted_eye_of_ender enchanted eye of ender
+enchanted_feather enchanted feather
+enchanted_fig_log enchanted fig log
+enchanted_flint enchanted flint
+enchanted_ghast_tear enchanted ghast tear
+enchanted_glacite enchanted glacite
+enchanted_glowstone enchanted glowstone
+enchanted_glowstone_dust enchanted glowstone dust
+enchanted_gold_block enchanted gold block
+enchanted_gold enchanted gold ingot
+enchanted_golden_carrot enchanted golden carrot
+enchanted_gunpowder enchanted gunpowder
+enchanted_hard_stone enchanted hard stone
+enchanted_hay_bale enchanted hay bale
+enchanted_helix_log enchanted helix log
+enchanted_honeycomb enchanted honeycomb
+enchanted_honeycomb_block enchanted honeycomb block
+enchanted_ice enchanted ice
+enchanted_ink_puddle enchanted ink puddle
+enchanted_ink_sack enchanted ink sac
+enchanted_iron_block enchanted iron block
+enchanted_iron enchanted iron ingot
+enchanted_jungle_log enchanted jungle log
+enchanted_lapis_lazuli enchanted lapis lazuli
+enchanted_lapis_lazuli_block enchanted lapis lazuli block
+enchanted_leather enchanted leather
+enchanted_water_lily enchanted lily pad
+enchanted_magma_cream enchanted magma cream
+enchanted_mangrove_log enchanted mangrove log
+enchanted_melon enchanted melon slice
+enchanted_mithril enchanted mithril
+enchanted_moonflower enchanted moonflower
+enchanted_mycelium enchanted mycelium
+enchanted_mycelium_cube enchanted mycelium cube
+enchanted_quartz enchanted nether quartz
+enchanted_nether_stalk enchanted nether wart
+enchanted_netherrack enchanted netherrack
+enchanted_oak_log enchanted oak log
+enchanted_obsidian enchanted obsidian
+enchanted_packed_ice enchanted packed ice
+enchanted_poisonous_potato enchanted poisonous potato
+enchanted_poppy enchanted poppy
+enchanted_potato enchanted potato
+enchanted_prismarine_crystals enchanted prismarine crystals
+enchanted_prismarine_shard enchanted prismarine shard
+enchanted_pufferfish enchanted pufferfish
+enchanted_pumpkin enchanted pumpkin
+enchanted_quartz_block enchanted quartz block
+enchanted_rabbit_foot enchanted rabbit foot
+enchanted_rabbit_hide enchanted rabbit hide
+enchanted_raw_beef enchanted raw beef
+enchanted_raw_chicken enchanted raw chicken
+enchanted_raw_fish enchanted raw cod
+enchanted_mutton enchanted raw mutton
+enchanted_pork enchanted raw porkchop
+enchanted_rabbit enchanted raw rabbit
+enchanted_raw_salmon enchanted raw salmon
+enchanted_red_mushroom enchanted red mushroom
+enchanted_huge_mushroom_2 enchanted red mushroom block
+enchanted_red_sand enchanted red sand
+enchanted_red_sand_cube enchanted red sand cube
+enchanted_redstone_block enchanted redstone block
+enchanted_redstone enchanted redstone dust
+enchanted_rotten_flesh enchanted rotten flesh
+enchanted_ruby_veilshroom enchanted ruby veilshroom
+enchanted_sand enchanted sand
+enchanted_sea_lumies enchanted sea lumies
+enchanted_seeds enchanted seeds
+enchanted_shark_fin enchanted shark fin
+enchanted_slime_block enchanted slime block
+enchanted_slime_ball enchanted slimeball
+enchanted_snow_block enchanted snow block
+enchanted_spider_eye enchanted spider eye
+enchanted_sponge enchanted sponge
+enchanted_spruce_log enchanted spruce log
+enchanted_string enchanted string
+enchanted_sugar enchanted sugar
+enchanted_sugar_cane enchanted sugar cane
+enchanted_sulphur enchanted sulphur
+enchanted_sulphur_cube enchanted sulphur cube
+enchanted_sunflower enchanted sunflower
+enchanted_tender_wood enchanted tender wood
+enchanted_titanium enchanted titanium
+enchanted_clownfish enchanted tropical fish
+enchanted_tungsten enchanted tungsten
+enchanted_umber enchanted umber
+enchanted_vinesap enchanted vinesap
+enchanted_wet_sponge enchanted wet sponge
+enchanted_wheat enchanted wheat
+enchanted_wild_rose enchanted wild rose
+enchanted_wool enchanted wool
+enchanted_melon_block enchanted_melon_block
+ender_stone end stone
+ender_pearl ender pearl
+dark_bait epic bait
+reverse_reforge_stone_core eroc enots egrofer
+ethereal_vine ethereal vine
+exploding_frog_bronze exploding frog bronze
+exploding_frog_silver exploding frog silver
+feastfungus feastfungus
+feather feather
+fel_pearl fel pearl
+fermento fermento
+festering_fly festering fly
+fig_log fig log
+figstone figstone
+fine_amber_gem fine amber gemstone
+fine_amethyst_gem fine amethyst gemstone
+fine_aquamarine_gem fine aquamarine gemstone
+fine_citrine_gem fine citrine gemstone
+fine_flour fine flour
+fine_jade_gem fine jade gemstone
+fine_jasper_gem fine jasper gemstone
+fine_onyx_gem fine onyx gemstone
+fine_opal_gem fine opal gemstone
+fine_peridot_gem fine peridot gemstone
+fine_ruby_gem fine ruby gemstone
+fine_sapphire_gem fine sapphire gemstone
+fine_topaz_gem fine topaz gemstone
+vinyl_firefly firefly in the hole vinyl
+fish_bait fish bait
+fishy_treat fishy treat
+flames flames
+flaming_heart flaming heart
+flawed_amber_gem flawed amber gemstone
+flawed_amethyst_gem flawed amethyst gemstone
+flawed_aquamarine_gem flawed aquamarine gemstone
+flawed_citrine_gem flawed citrine gemstone
+flawed_jade_gem flawed jade gemstone
+flawed_jasper_gem flawed jasper gemstone
+flawed_onyx_gem flawed onyx gemstone
+flawed_opal_gem flawed opal gemstone
+flawed_peridot_gem flawed peridot gemstone
+flawed_ruby_gem flawed ruby gemstone
+flawed_sapphire_gem flawed sapphire gemstone
+flawed_topaz_gem flawed topaz gemstone
+fleshtrap fleshtrap
+flexbone flexbone
+flint flint
+floral_gelatin floral gelatin
+flyfish_bronze flyfish bronze
+flyfish_silver flyfish silver
+fried_feather fried feather
+frog_legs frog legs
+frogcoin frogcoin
+frozen_bait frozen bait
+ftx_3070 ftx 3070
+funny_bone funny bone
+crude_gabagool_distillate gabagool distillate
+gazing_pearl gazing pearl
+gelatinous_gloop gelatinous gloop
+ghast_tear ghast tear
+gill_membrane gill membrane
+glacial_fragment glacial fragment
+glaciated_brains glaciated brains
+glacite glacite
+glacite_jewel glacite jewel
+glasscorn glasscorn
+glistening_scale glistening scale
+gloomgourd gloomgourd
+glossy_gemstone glossy gemstone
+glowing_mushroom glowing mushroom
+glowstone_dust_distillate glowstone distillate
+glowstone_dust glowstone dust
+glowy_chum_bait glowy chum bait
+goblin_egg goblin egg
+godseed godseed
+gold_ingot gold ingot
+lotus_gold gold lotus
+magma_fish_gold gold magmafish
+golden_bait golden bait
+golden_carrot golden carrot
+golden_fish_bronze golden fish bronze
+golden_fish_silver golden fish silver
+golden_tooth golden tooth
+gravel gravel
+green_candy green candy
+green_gift green gift
+goblin_egg_green green goblin egg
+griffin_feather griffin feather
+sulphur gunpowder
+gusher_bronze gusher bronze
+gusher_silver gusher silver
+half_eaten_mushroom half-eaten mushroom
+hallowed_skull hallowed skull
+hard_stone hard stone
+hay_block hay bale
+healing_tissue healing tissue
+heavy_pearl heavy pearl
+helianthus helianthus
+helix_log helix log
+helixis helixis
+hemobomb hemobomb
+hemoglass hemoglass
+hemovibe hemovibe
+highlands_frog_bronze highlands frog bronze
+highlands_frog_silver highlands frog silver
+holy_fragment holy dragon fragment
+honey_jar honey jar
+honeycomb honeycomb
+horn_of_taurus horn of taurus
+hot_bait hot bait
+hotspot_bait hotspot bait
+blue_ice_hunk hunk of blue ice
+ice_hunk hunk of ice
+hydra_heart hydra heart
+ice ice
+ice_bait ice bait
+vinyl_imagine_dragonflies imagine dragonflies vinyl
+inferno_fragment inferno fragment
+inflatable_jerry inflatable jerry
+ink_sack ink sac
+ink_splat ink splat
+iron_ingot iron ingot
+jack_o_lantern jack o' lantern
+jacobs_ticket jacob's ticket
+jawbreaker jawbreaker
+jelly jelly
+giant_fragment_boulder jolly pink rock
+jungle_key jungle key
+log:3 jungle log
+sapling:3 jungle sapling
+kada_lead kada lead
+karate_fish_bronze karate fish bronze
+karate_fish_silver karate fish silver
+kismet_feather kismet feather
+kuudra_teeth kuudra teeth
+giant_fragment_laser l.a.s.r.'s eye
+ink_sack:4 lapis lazuli
+lava_shell lava shell
+lava_horse_bronze lavahorse bronze
+lava_horse_silver lavahorse silver
+leap_frog_bronze leap frog bronze
+leap_frog_silver leap frog silver
+leather leather
+leather_cloth leather cloth
+leech_sucker leech sucker
+light_bait legendary bait
+double_plant:1 lilac
+water_lily lily pad
+livid_fragment livid fragment
+lonelily lonelily
+lotus lotus
+lumino_fiber lumino fiber
+lump_of_magma lump of magma
+lushlilac lushlilac
+magic_jellybean magic jellybean
+magma_chunk magma chunk
+magma_cream magma cream
+magma_cream_distillate magma cream distillate
+magma_fish magmafish
+magmag magmag
+mana_ray_bronze mana ray bronze
+mana_ray_silver mana ray silver
+mangcore mangcore
+mangrove_log mangrove log
+match_sticks match-sticks
+melon_juice melon juice
+melon melon slice
+millenia_old_blaze_ashes millennia-old blaze ashes
+mimic_fragment mimic fragment
+miria_coupon miria's coupon
+miria_prize miria's prize
+mite_gel mite gel
+mithril_ore mithril
+moldfin_bronze moldfin bronze
+moldfin_silver moldfin silver
+molten_powder molten powder
+moogma_pelt moogma pelt
+moonflower moonflower
+mutant_nether_stalk mutant nether wart
+mutated_blaze_ashes mutated blaze ashes
+mycel mycelium
+mythic_bait mythic bait
+mythos_fragment mythos fragment
+quartz nether quartz
+corrupted_nether_star nether star
+nether_stalk nether wart
+nether_stalk_distillate nether wart distillate
+netherrack netherrack
+never_melt_ice never-melt ice
+noctilume noctilume
+vinyl_beetle not just a pest vinyl
+null_atom null atom
+null_ovoid null ovoid
+null_sphere null sphere
+nurse_shark_tooth nurse shark tooth
+log oak log
+sapling oak sapling
+obfuscated_fish_1_bronze obfuscated-1 bronze
+obfuscated_fish_1_diamond obfuscated-1 diamond
+obfuscated_fish_1_gold obfuscated-1 gold
+obfuscated_fish_1_silver obfuscated-1 silver
+obfuscated_fish_2_bronze obfuscated-2 bronze
+obfuscated_fish_2_diamond obfuscated-2 diamond
+obfuscated_fish_2_gold obfuscated-2 gold
+obfuscated_fish_2_silver obfuscated-2 silver
+obfuscated_fish_3_bronze obfuscated-3 bronze
+obfuscated_fish_3_silver obfuscated-3 silver
+obsidian obsidian
+oil_barrel oil barrel
+old_fragment old dragon fragment
+old_leather_boot old leather boot
+red_rose:5 orange tulip
+orb_of_energy orb of energy
+red_rose:8 oxeye daisy
+packed_ice packed ice
+party_gift party gift
+double_plant:5 peony
+phantomleaf phantomleaf
+red_rose:7 pink tulip
+pixie_dust pixie dust
+plant_matter plant matter
+plantboy_advance plantboy advance
+plasma plasma
+poisonous_potato poisonous potato
+polished_pumpkin polished pumpkin
+red_rose poppy
+potato_item potato
+vinyl_pray_for_me pray for me vinyl
+precursor_apparatus precursor apparatus
+vinyl_pretty_fly pretty fly vinyl
+prismarine_crystals prismarine crystals
+prismarine_shard prismarine shard
+protector_fragment protector dragon fragment
+puddle_jumper_bronze puddle jumper bronze
+puddle_jumper_silver puddle jumper silver
+puffercloud puffercloud
+raw_fish:3 pufferfish
+pumpkin pumpkin
+pumpkin_guts pumpkin guts
+purple_candy purple candy
+pyroclastic_scale pyroclastic scale
+rabbit_hide rabbit hide
+rabbit_foot rabbit's foot
+rare_bait rare bait
+raw_beef raw beef
+raw_chicken raw chicken
+raw_fish raw cod
+mutton raw mutton
+pork raw porkchop
+rabbit raw rabbit
+raw_fish:1 raw salmon
+raw_soulflow raw soulflow
+reality_hopper_bronze reality hopper bronze
+reality_hopper_silver reality hopper silver
+red_gift red gift
+goblin_egg_red red goblin egg
+red_mushroom red mushroom
+sand:1 red sand
+red_rose:4 red tulip
+redstone redstone dust
+refined_mineral refined mineral
+rekindled_ember_fragment rekindled ember fragment
+revenant_catalyst revenant catalyst
+revenant_flesh revenant flesh
+revenant_fragment revenant fragment
+revenant_viscera revenant viscera
+ritual_residue ritual residue
+robotron_reflector robotron reflector
+vinyl_rodent_revolution rodent revolution vinyl
+double_plant:4 rose bush
+rotted_leaf rotted leaf
+rotten_flesh rotten flesh
+rough_amber_gem rough amber gemstone
+rough_amethyst_gem rough amethyst gemstone
+rough_aquamarine_gem rough aquamarine gemstone
+rough_citrine_gem rough citrine gemstone
+rough_jade_gem rough jade gemstone
+rough_jasper_gem rough jasper gemstone
+rough_onyx_gem rough onyx gemstone
+rough_opal_gem rough opal gemstone
+rough_peridot_gem rough peridot gemstone
+rough_ruby_gem rough ruby gemstone
+rough_sapphire_gem rough sapphire gemstone
+rough_topaz_gem rough topaz gemstone
+ruby_veilshroom ruby veilshroom
+ruffled_feather ruffled feather
+rusty_coin rusty coin
+salted_sunflower_seeds salted sunflower seeds
+sand sand
+scarf_fragment scarf fragment
+scorched_crab_stick scorched crab stick
+scourroot scourroot
+sea_frog_bronze sea frog bronze
+sea_frog_silver sea frog silver
+sea_lumies sea lumies
+seared_escargot seared escargot
+seeds seeds
+shadevine shadevine
+shark_bait shark bait
+shark_fin shark fin
+shellfruit shellfruit
+shield_dust shield dust
+silver_fang silver fang
+lotus_silver silver lotus
+magma_fish_silver silver magmafish
+singed_powder singed powder
+skeleton_fish_bronze skeleton fish bronze
+skeleton_fish_silver skeleton fish silver
+slime_ball slimeball
+vinyl_slow_and_groovy slow and groovy vinyl
+sludge_juice sludge juice
+slugfish_bronze slugfish bronze
+slugfish_silver slugfish silver
+smoldering_embers smoldering embers
+snoozling snoozling
+snow_block snow block
+snow_ball snowball
+soggy_skull soggy skull
+soggybud soggybud
+sorrow sorrow
+soul_fish_bronze soul fish bronze
+soul_fish_silver soul fish silver
+soul_string soul string
+soulflow soulflow
+spectre_dust spectre dust
+spell_powder spell powder
+spell_soot spell soot
+spider_catalyst spider catalyst
+spider_egg spider egg
+spider_eye spider eye
+spiked_bait spiked bait
+spirit_leap spirit leap
+sponge sponge
+spooky_bait spooky bait
+spooky_shard spooky fragment
+log:1 spruce log
+sapling:1 spruce sapling
+squash squash
+starfall starfall
+startlevine startlevine
+steaming_hot_flounder_bronze steaming-hot flounder bronze
+steaming_hot_flounder_silver steaming-hot flounder silver
+stick stick
+stone stone
+stoplight_petal stoplight petal
+stretching_sticks stretching sticks
+string string
+strong_fragment strong dragon fragment
+stuffed_chili_pepper stuffed chili pepper
+sturdy_bone sturdy bone
+sugar_cane sugar cane
+sulphur_skitter_bronze sulphur skitter bronze
+sulphur_skitter_silver sulphur skitter silver
+sulphur_ore sulphur_ore
+sulphuric_coal sulphuric coal
+double_plant sunflower
+sunflower_oil sunflower oil
+super_egg super enchanted egg
+superboom_tnt superboom tnt
+superior_fragment superior dragon fragment
+superlite_motor superlite motor
+suspicious_scrap suspicious scrap
+sven_fragment sven fragment
+synthetic_heart synthetic heart
+tarantula_catalyst tarantula catalyst
+tarantula_fragment tarantula fragment
+tarantula_silk tarantula silk
+tarantula_web tarantula web
+cheese_fuel tasty cheese
+tender_wood tender wood
+tentacle_meat tentacle meat
+thorn_fragment thorn fragment
+thornshade thornshade
+thunder_shards thunder fragment
+thunderling thunderling
+tiger_shark_tooth tiger shark tooth
+timestalk timestalk
+titanium_ore titanium
+token_of_the_century token of the century
+torn_cloth torn cloth
+toxic_arrow_poison toxic arrow poison
+dungeon_trap trap
+treasure_bait treasure bait
+treasurite treasurite
+tree_frog_bronze tree frog bronze
+tree_frog_silver tree frog silver
+raw_fish:2 tropical fish
+tungsten tungsten
+tungsten_key tungsten key
+turtlellini turtlellini
+twilight_arrow_poison twilight arrow poison
+umber umber
+umber_key umber key
+uncommon_bait uncommon bait
+undead_catalyst undead catalyst
+unstable_fragment unstable dragon fragment
+vanille_bronze vanille bronze
+vanille_silver vanille silver
+veilshroom veilshroom
+veilshroom_bunch veilshroom bunch
+vinesap vinesap
+void_ooze void ooze
+voidgloom_fragment voidgloom fragment
+volcanic_rock volcanic rock
+volcanic_stonefish_bronze volcanic stonefish bronze
+volcanic_stonefish_silver volcanic stonefish silver
+volta volta
+walker_scute walker scute
+walnut walnut
+warmed_flakes warmed flakes
+waterborne_lice waterbourne lice
+werewolf_skin werewolf skin
+wet_water wet water
+wetlands_frog_bronze wetlands frog bronze
+wetlands_frog_silver wetlands frog silver
+whale_bait whale bait
+wheat wheat
+whipped_magma_cream whipped magma cream
+white_gift white gift
+red_rose:6 white tulip
+wool white wool
+wild_rose wild rose
+endstone_rose wilted rose
+vinyl_wings_of_harmony wings of harmony vinyl
+winter_fragment winter fragment
+wise_fragment wise dragon fragment
+wishing_compass wishing compass
+wither_catalyst wither catalyst
+wither_soul wither soul
+witherbloom witherbloom
+wolf_tooth wolf tooth
+wooden_bait wooden bait
+worm_bait worm bait
+worm_membrane worm membrane
+x x
+y y
+goblin_egg_yellow yellow goblin egg
+yoggie yoggie
+young_fragment young dragon fragment
+z z
+zombud zombud

@@ -24,6 +24,17 @@ class CommandTreeTest {
     }
 
     @Test
+    fun `completes the items of the sacks`() {
+        val iron = listOf("enchanted iron block", "enchanted iron ingot", "iron ingot")
+
+        assertEquals(iron, complete("gfs iron", command = "gfs", argument = "param"))
+        assertEquals(iron, complete("getfromsacks iron", command = "getfromsacks", argument = "param"))
+
+        // Sorted by value, and without the most that fits, as there is no inventory here
+        assertEquals(listOf("1", "64", "160", "640"), complete("gfs iron ingot ", command = "gfs", argument = "param"))
+    }
+
+    @Test
     fun `keeps the completions of other commands and servers`() {
         assertEquals(listOf("Player"), complete("party ", command = "party", argument = "param"))
         assertEquals(listOf("Player"), complete("warp ", command = "warp", argument = "destination"))
