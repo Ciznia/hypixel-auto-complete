@@ -67,9 +67,30 @@ class SackItemsTest {
         assertFalse("enchanted melon" in all)
     }
 
+    /** `sack-items.txt` has an ID and what to suggest for it on each line. Change it when an update changes the sacks. */
     @Test
-    fun `reads every item of the file`() {
-        assertEquals(702, all.size)
+    fun `suggests exactly the known sack items, found by name and by ID`() {
+        val file = checkNotNull(javaClass.getResourceAsStream("sack-items.txt"))
+        val known =
+            file
+                .bufferedReader()
+                .readLines()
+                .filterNot { it.startsWith("#") }
+                .map { it.substringBefore(' ') to it.substringAfter(' ') }
+
+        assertEquals(702, known.size)
+        assertEquals(known.map { it.second }, all)
+        known.forEach { (id, suggestion) ->
+            assertTrue(suggestion in complete(id), "$suggestion is not found by its ID, $id")
+            assertTrue(suggestion in complete(suggestion), "$suggestion is not found by its name")
+            // Written in full, either of them is followed by amounts
+            assertTrue("640" in amounts("$id ", space = null).suggestions, "no amount after $id")
+            assertTrue("640" in amounts("$suggestion ", space = null).suggestions, "no amount after $suggestion")
+        }
+    }
+
+    @Test
+    fun `suggests names Hypixel can read`() {
         assertEquals(all.distinct(), all)
         val unusual = all.filterNot { it.matches(Regex("[a-z0-9_'. -]+")) }
         assertTrue(unusual.isEmpty(), "unusual names: $unusual")

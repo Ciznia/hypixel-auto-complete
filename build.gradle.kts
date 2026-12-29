@@ -86,6 +86,11 @@ tasks {
         val version = project.version.toString()
         inputs.property("version", version)
         filesMatching("fabric.mod.json") { expand("version" to version) }
+        // Only people need the spaces: outside of the quoted texts, they are left out of the jar
+        val textOrSpaces = Regex(""""(\\.|[^"\\])*"|\s+""")
+        filesMatching("**/completion/items.json") {
+            filter { line -> textOrSpaces.replace(line) { if (it.value.startsWith('"')) it.value else "" } }
+        }
     }
 
     jar {

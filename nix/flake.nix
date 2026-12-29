@@ -80,6 +80,13 @@
               exec ${package.mitmCache.updateScript}
             '';
           });
+          # Downloads the item catalogue again; needs the network, so it is not a check
+          update-items = app (pkgs.writeShellApplication {
+            name = "update-items";
+            runtimeInputs = [pkgs.curl pkgs.findutils pkgs.git pkgs.gnutar pkgs.gzip pkgs.jq];
+            runtimeEnv.PROGRAM = ./update-items.jq;
+            text = lib.readFile ./update-items.sh;
+          });
         });
 
     checks = eachSystem ({gitHooks, ...} @ args: {

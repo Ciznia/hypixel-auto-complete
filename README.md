@@ -75,6 +75,7 @@ nix run ./nix#client-26_2         # Minecraft 26.2 with the mod
 nix run ./nix#client-26_2-auth    # the same, logged in to your account
 nix run ./nix#client-26_2-test    # play the game test, without a window
 nix run ./nix#update-deps         # after changing a dependency
+nix run ./nix#update-items        # download the list of items again
 ```
 
 Each version in `minecraft-versions.json` has its own `client` commands. The
@@ -82,6 +83,12 @@ game test plays with the released jar, built for the oldest version. The `-auth`
 ones log in through [DevAuth](https://github.com/DJtheRedstoner/DevAuth), which
 keeps your login tokens unencrypted in `~/.config/devauth`: never share that
 folder.
+
+The list of items, `items.json`, says where each item can be used: `sack`,
+`bazaar` or `craft`. Its data comes from Hypixel's public API and from
+[NotEnoughUpdates](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)
+(MIT). `update-items` reports the items it leaves out because neither names
+them, and changes nothing when a download fails or misses many items.
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
 enter the folder.
