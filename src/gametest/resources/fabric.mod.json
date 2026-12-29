@@ -19,7 +19,7 @@
       },
       {
         "adapter": "kotlin",
-        "value": "io.github.ciznia.hypixelautocomplete.WarpGameTest"
+        "value": "io.github.ciznia.hypixelautocomplete.HypixelCommandsGameTest"
       }
     ]
   },
