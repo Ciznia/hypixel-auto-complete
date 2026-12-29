@@ -13,31 +13,38 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
         val world = context.worldBuilder().adjustSettings { it.isAllowCommands = true }
         world.create().use {
             val fromServer = HypixelLikeServer.SUGGESTION
-            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley")
 
             context.clickSetting("Warps: ON")
-            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl")
+            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley")
 
             context.clickSetting("Completions: ON")
-            context.checkCompletions(warp = fromServer, gfs = fromServer)
+            context.checkCompletions(warp = fromServer, gfs = fromServer, bz = fromServer)
 
             // The warps were off before, so they stay off
             context.clickSetting("Completions: OFF")
-            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl")
+            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley")
 
             context.clickSetting("Warps: OFF")
-            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley")
+
+            context.clickSetting("Bazaar: ON")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = fromServer)
         }
     }
 
     private fun ClientGameTestContext.checkCompletions(
         warp: String,
         gfs: String,
+        bz: String,
     ) {
         runCommand("warp ", complete = true)
         waitFor { HypixelLikeServer.received == "warp $warp" }
         runCommand("gfs ", complete = true)
         waitFor { HypixelLikeServer.received == "gfs $gfs" }
+        // Few and short names: all of them make a list so wide that the mouse can be on it, which changes what Tab takes
+        runCommand("bz va", complete = true)
+        waitFor { HypixelLikeServer.received == "bz $bz" }
     }
 
     /** Also checks that the features can only be clicked while completions are on. */
@@ -60,6 +67,6 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
 
     private fun featureButtons(screen: SettingsScreen) =
         screen.children().filterIsInstance<Button>().filter {
-            it.message.string.startsWith("Warps") || it.message.string.startsWith("Sack items")
+            it.message.string.startsWith("Warps") || it.message.string.startsWith("Sack items") || it.message.string.startsWith("Bazaar")
         }
 }
