@@ -1,6 +1,7 @@
 package io.github.ciznia.hypixelautocomplete.config
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Files
@@ -21,7 +22,17 @@ class ConfigTest {
     @Test
     fun `creates a missing file with the defaults`() {
         assertEquals(LogLevel.NONE, Config.load(file).logLevel)
-        assertEquals("{\n  \"logLevel\": \"none\"\n}\n", Files.readString(file))
+        val expected =
+            """
+            {
+              "logLevel": "none",
+              "enabled": true,
+              "warps": true,
+              "sackItems": true
+            }
+
+            """.trimIndent()
+        assertEquals(expected, Files.readString(file))
     }
 
     @Test
@@ -36,6 +47,29 @@ class ConfigTest {
             Config(it).save(file)
             assertEquals(Config(it), Config.load(file))
         }
+        Feature.entries.forEach {
+            val config = Config(enabled = false).toggle(it)
+            config.save(file)
+            assertEquals(config, Config.load(file))
+        }
+    }
+
+    @Test
+    fun `turns off one feature, and all of them without forgetting which`() {
+        val withoutWarps = load("""{"warps": false}""")
+        assertEquals(listOf(Feature.SACK_ITEMS), Feature.entries.filter(withoutWarps::isOn))
+
+        val allOff = withoutWarps.copy(enabled = false)
+        assertTrue(Feature.entries.none(allOff::isOn))
+        assertEquals(withoutWarps, allOff.copy(enabled = true))
+        assertEquals(Config(), withoutWarps.toggle(Feature.WARPS))
+    }
+
+    @Test
+    fun `keeps the other settings when one is wrong`() {
+        val config = load("""{"logLevel": {}, "enabled": "no", "warps": null, "sackItems": false}""")
+
+        assertEquals(Config(disabledFeatures = setOf(Feature.SACK_ITEMS)), config)
     }
 
     @Test

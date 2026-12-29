@@ -23,6 +23,10 @@ starting from 26.2.
 
 Commands of other servers keep their own completions.
 
+Each row can be turned off in the [settings](#settings), for example when
+another mod completes these commands better. They then complete as if this mod
+was not there.
+
 ## Principles
 
 - It only adds suggestions: it never sends a command for you.
@@ -38,8 +42,15 @@ open it from the mod list. Changes apply at once and are saved.
 screen. Without a level, it shows the current one. These commands stay on your
 side: the server never sees them.
 
-The setting is `logLevel` in `config/hypixel-auto-complete.json`, in your game
-folder. It sets what goes into the game's log, `logs/latest.log`. Each level
+The settings are in `config/hypixel-auto-complete.json`, in your game folder:
+
+| Setting     | Default | Turns on or off                                                        |
+| ----------- | ------- | ---------------------------------------------------------------------- |
+| `enabled`   | `true`  | all the completions at once; the settings below keep their value       |
+| `warps`     | `true`  | the completions of `/warp` and `/warps`                                |
+| `sackItems` | `true`  | the completions of `/gfs` and `/getfromsacks`                          |
+
+`logLevel` sets what goes into the game's log, `logs/latest.log`. Each level
 includes the ones above it:
 
 | Level            | Logs                                                                                            |

@@ -20,6 +20,10 @@
       {
         "adapter": "kotlin",
         "value": "io.github.ciznia.hypixelautocomplete.HypixelCommandsGameTest"
+      },
+      {
+        "adapter": "kotlin",
+        "value": "io.github.ciznia.hypixelautocomplete.FeatureSwitchesGameTest"
       }
     ]
   },
