@@ -32,6 +32,12 @@ object HypixelCommandsGameTest : FabricClientGameTest {
             context.input.pressKey(InputConstants.KEY_RETURN)
             context.waitFor { HypixelLikeServer.received == "gfs iron ingot 64" }
 
+            // Found by a word in the middle, then by a level typed as a number: Tab must replace all that is typed
+            context.runCommand("bz coal bl", complete = true)
+            context.waitFor { HypixelLikeServer.received == "bz enchanted coal block" }
+            context.runCommand("bz looting 7", complete = true)
+            context.waitFor { HypixelLikeServer.received == "bz looting vii" }
+
             // The most that fits: 34 empty slots, and the room left in the stack of iron
             give(context, "stone", count = 1)
             give(context, "iron_ingot", count = 10)

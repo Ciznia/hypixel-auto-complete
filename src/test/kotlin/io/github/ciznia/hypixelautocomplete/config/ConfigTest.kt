@@ -28,7 +28,8 @@ class ConfigTest {
               "logLevel": "none",
               "enabled": true,
               "warps": true,
-              "sackItems": true
+              "sackItems": true,
+              "bazaar": true
             }
 
             """.trimIndent()
@@ -57,7 +58,7 @@ class ConfigTest {
     @Test
     fun `turns off one feature, and all of them without forgetting which`() {
         val withoutWarps = load("""{"warps": false}""")
-        assertEquals(listOf(Feature.SACK_ITEMS), Feature.entries.filter(withoutWarps::isOn))
+        assertEquals(listOf(Feature.SACK_ITEMS, Feature.BAZAAR), Feature.entries.filter(withoutWarps::isOn))
 
         val allOff = withoutWarps.copy(enabled = false)
         assertTrue(Feature.entries.none(allOff::isOn))

@@ -2,19 +2,6 @@ package io.github.ciznia.hypixelautocomplete.completion
 
 /** The items `/gfs` and `/getfromsacks` can take out of the sacks, including the ones a player doesn't have. */
 object SackItems {
-    /** What to suggest for an item, and the words that find it. */
-    private class SackItem(
-        val suggestion: String,
-        id: String,
-    ) {
-        private val written = listOf(suggestion, id)
-        private val searched = written.map { " ${withSpaces(it)}" }
-
-        fun matches(typed: String) = searched.any { " $typed" in it }
-
-        fun isWritten(typed: String) = written.any { it.equals(typed, ignoreCase = true) }
-    }
-
     /** One, a stack, what most enchanted items are made of, and ten stacks. */
     private val usualAmounts = listOf(1, 64, 160, 640)
 
@@ -23,7 +10,7 @@ object SackItems {
     private val items by lazy { sackItems(ItemCatalogue.items) }
 
     /** Suggests names, except for an item named like the ID of another one: Hypixel takes both, and could give that one. */
-    private fun sackItems(catalogue: List<Item>): List<SackItem> {
+    private fun sackItems(catalogue: List<Item>): List<SearchedItem> {
         val inSacks = catalogue.filter { Use.SACK in it.uses }
         val ids = inSacks.map { withSpaces(it.id.lowercase()) }.toSet()
         return inSacks
@@ -31,7 +18,8 @@ object SackItems {
                 val id = item.id.lowercase()
                 val name = item.name.lowercase()
                 val isAnotherId = name != withSpaces(id) && name in ids
-                SackItem(suggestion = if (isAnotherId) id else name, id = id)
+                val suggestion = if (isAnotherId) id else name
+                SearchedItem(suggestion, names = listOf(suggestion, id))
             }.sortedBy { it.suggestion }
     }
 
@@ -44,7 +32,8 @@ object SackItems {
         typed: String,
         freeSpace: (String, Int) -> Int?,
     ): Completion {
-        val item = items.find { it.isWritten(typed.substringBeforeLast(' ', missingDelimiterValue = "")) }
+        val name = typed.substringBeforeLast(' ', missingDelimiterValue = "")
+        val item = items.find { item -> item.names.any { it.equals(name, ignoreCase = true) } }
         if (item != null) {
             val start = typed.lastIndexOf(' ') + 1
             val amount = typed.substring(start)
@@ -52,8 +41,7 @@ object SackItems {
             // Otherwise it is the next word of a longer name: "coal" is an item, and so is "coal block"
             if (amounts.isNotEmpty()) return Completion(amounts, start)
         }
-        val words = withSpaces(typed.lowercase())
-        return Completion(items.filter { it.matches(words) }.map { it.suggestion })
+        return Completion(items.search(typed))
     }
 
     /** The usual amounts that fit, then the [most] that fits. Without any room, 1 still shows that an amount can follow. */
@@ -62,7 +50,5 @@ object SackItems {
         return (usualAmounts.filter { it < most } + maxOf(most, 1)).map { it.toString() }
     }
 
-    private fun stackSize(item: SackItem) = if (item.suggestion in stackedBy16) 16 else 64
-
-    private fun withSpaces(text: String) = text.replace('_', ' ')
+    private fun stackSize(item: SearchedItem) = if (item.suggestion in stackedBy16) 16 else 64
 }

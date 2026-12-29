@@ -16,10 +16,11 @@ starting from 26.2.
 
 ## Completions
 
-| Command                 | Completes                                                                                                                          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `/warp`, `/warps`       | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type             |
-| `/gfs`, `/getfromsacks` | the items that fit in the sacks, found by any word of their name or by their ID, then an amount, up to what fits in your inventory |
+| Command                 | Completes                                                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/warp`, `/warps`       | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type                          |
+| `/gfs`, `/getfromsacks` | the items that fit in the sacks, found by any word of their name or by their ID, then an amount, up to what fits in your inventory              |
+| `/bz`, `/bazaar`        | the items traded on the bazaar, found by any word of their name or by their ID; a level can be typed as a number, `looting 7` for `looting vii` |
 
 Commands of other servers keep their own completions.
 
@@ -44,11 +45,12 @@ side: the server never sees them.
 
 The settings are in `config/hypixel-auto-complete.json`, in your game folder:
 
-| Setting     | Default | Turns on or off                                                        |
-| ----------- | ------- | ---------------------------------------------------------------------- |
-| `enabled`   | `true`  | all the completions at once; the settings below keep their value       |
-| `warps`     | `true`  | the completions of `/warp` and `/warps`                                |
-| `sackItems` | `true`  | the completions of `/gfs` and `/getfromsacks`                          |
+| Setting     | Default | Turns on or off                                                  |
+| ----------- | ------- | ---------------------------------------------------------------- |
+| `enabled`   | `true`  | all the completions at once; the settings below keep their value |
+| `warps`     | `true`  | the completions of `/warp` and `/warps`                          |
+| `sackItems` | `true`  | the completions of `/gfs` and `/getfromsacks`                    |
+| `bazaar`    | `true`  | the completions of `/bz` and `/bazaar`                           |
 
 `logLevel` sets what goes into the game's log, `logs/latest.log`. Each level
 includes the ones above it:
@@ -88,7 +90,9 @@ The list of items, `items.json`, says where each item can be used: `sack`,
 `bazaar` or `craft`. Its data comes from Hypixel's public API and from
 [NotEnoughUpdates](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)
 (MIT). `update-items` reports the items it leaves out because neither names
-them, and changes nothing when a download fails or misses many items.
+them, and changes nothing when a download fails or misses many items. A
+product of the bazaar that nobody trades is a leftover, so it does not count as
+`bazaar`.
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
 enter the folder.

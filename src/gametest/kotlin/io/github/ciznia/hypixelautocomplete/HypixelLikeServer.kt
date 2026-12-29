@@ -24,6 +24,7 @@ internal object HypixelLikeServer {
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ ->
             register(dispatcher, "warp")
             register(dispatcher, "gfs")
+            register(dispatcher, "bz")
         }
     }
 

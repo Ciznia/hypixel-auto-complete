@@ -35,6 +35,12 @@ class CommandTreeTest {
     }
 
     @Test
+    fun `completes the items of the bazaar`() {
+        assertEquals(listOf("looting vii"), complete("bz looting 7", command = "bz", argument = "param"))
+        assertEquals(listOf("looting vii"), complete("bazaar looting 7", command = "bazaar", argument = "param"))
+    }
+
+    @Test
     fun `keeps the completions of other commands and servers`() {
         assertEquals(listOf("Player"), complete("party ", command = "party", argument = "param"))
         assertEquals(listOf("Player"), complete("warp ", command = "warp", argument = "destination"))

@@ -20,6 +20,9 @@ def repo_name:
 
 def is_craftable: has("recipe") or any(.recipes[]?; .type == "crafting");
 
+# Hypixel keeps products it no longer sells, and /bz does not find them. Nobody can order or trade those.
+def is_traded: .quick_status | any(.buyOrders, .sellOrders, .buyMovingWeek, .sellMovingWeek; . > 0);
+
 # NotEnoughUpdates writes INK_SACK-4 for INK_SACK:4, POWER;1 for ENCHANTMENT_POWER_1, and lists its other names in $stocks
 ($stocks[0] | INDEX(.id) | map_values(.stock)) as $stock_ids
 | def hypixel_id: $stock_ids[.] // sub("-(?<variant>[0-9]+)$"; ":\(.variant)");
@@ -39,7 +42,7 @@ def is_craftable: has("recipe") or any(.recipes[]?; .type == "crafting");
 
 | {
     sack: [$sacks[0].sacks[].contents[] | hypixel_id],
-    bazaar: ($bazaar[0].products | keys),
+    bazaar: [$bazaar[0].products | to_entries[] | select(.value | is_traded).key],
     craft: [$described[] | select(.craft).id]
   }
 | map_values(INDEX(.)) as $uses
