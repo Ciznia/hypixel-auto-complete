@@ -1,32 +1,34 @@
 package io.github.ciznia.hypixelautocomplete.platform
 
+import com.mojang.brigadier.suggestion.Suggestions
+import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import com.mojang.brigadier.tree.ArgumentCommandNode
 import com.mojang.brigadier.tree.CommandNode
 import com.mojang.brigadier.tree.LiteralCommandNode
+import io.github.ciznia.hypixelautocomplete.HypixelAutoComplete
 import io.github.ciznia.hypixelautocomplete.completion.Completion
 import io.github.ciznia.hypixelautocomplete.completion.SackItems
 import io.github.ciznia.hypixelautocomplete.completion.Warps
+import io.github.ciznia.hypixelautocomplete.config.Feature
+import java.util.concurrent.CompletableFuture
 
 /** Receives every command the server declares, before Minecraft stores it. */
 object CommandTree {
-    private val completions: Map<String, (String) -> Completion> =
-        mapOf(
-            "warp" to ::completeWarp,
-            "warps" to ::completeWarp,
-            "gfs" to ::completeSackItem,
-            "getfromsacks" to ::completeSackItem,
-        )
-
-    private fun completeWarp(typed: String) = Completion(Warps.complete(typed))
-
-    private fun completeSackItem(typed: String) = SackItems.complete(typed, ::freeSpace)
+    private fun complete(
+        feature: Feature,
+        typed: String,
+    ): Completion =
+        when (feature) {
+            Feature.WARPS -> Completion(Warps.complete(typed))
+            Feature.SACK_ITEMS -> SackItems.complete(typed, ::freeSpace)
+        }
 
     @JvmStatic
     fun <S> adapt(node: CommandNode<S>): CommandNode<S> =
         guarded("Command completion", fallback = node) {
-            val complete = completions[node.name]
+            val feature = Feature.entries.find { node.name in it.commands }
             val argument = hypixelArgument(node)
-            if (complete == null || argument == null) node else replaceSuggestions(node, argument, complete)
+            if (feature == null || argument == null) node else addSuggestions(node, argument, feature)
         }
 
     /**
@@ -40,23 +42,38 @@ object CommandTree {
         return argument?.takeIf { it.name == "param" && it.children.isEmpty() }
     }
 
-    /** A copy of [node] that suggests [complete] of what is typed, instead of asking the server. */
-    private fun <S> replaceSuggestions(
+    /**
+     * A copy of [node] that suggests what [feature] completes, or what the server does while it is off.
+     *
+     * The server only declares its commands when joining, so the setting is read each time something is typed.
+     */
+    private fun <S> addSuggestions(
         node: CommandNode<S>,
         argument: ArgumentCommandNode<S, *>,
-        complete: (String) -> Completion,
+        feature: Feature,
     ): CommandNode<S> {
         val suggesting =
-            argument.createBuilder().suggests { _, builder ->
-                val completion =
-                    guarded("Command completion", fallback = Completion(emptyList())) { complete(builder.remaining) }
-                val shown = builder.createOffset(builder.start + completion.start)
-                completion.suggestions.forEach { suggestion ->
-                    // Given as a number, an amount is sorted by its value: 64 before 160
-                    suggestion.toIntOrNull()?.let(shown::suggest) ?: shown.suggest(suggestion)
+            argument.createBuilder().suggests { context, builder ->
+                if (HypixelAutoComplete.config.isOn(feature)) {
+                    suggest(feature, builder)
+                } else {
+                    argument.listSuggestions(context, builder)
                 }
-                shown.buildFuture()
             }
         return node.createBuilder().then(suggesting).build()
+    }
+
+    private fun suggest(
+        feature: Feature,
+        builder: SuggestionsBuilder,
+    ): CompletableFuture<Suggestions> {
+        val completion =
+            guarded("Command completion", fallback = Completion(emptyList())) { complete(feature, builder.remaining) }
+        val shown = builder.createOffset(builder.start + completion.start)
+        completion.suggestions.forEach { suggestion ->
+            // Given as a number, an amount is sorted by its value: 64 before 160
+            suggestion.toIntOrNull()?.let(shown::suggest) ?: shown.suggest(suggestion)
+        }
+        return shown.buildFuture()
     }
 }
