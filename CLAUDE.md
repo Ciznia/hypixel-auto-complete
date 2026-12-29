@@ -23,7 +23,9 @@ built for the oldest version in `minecraft-versions.json`, runs on all of them.
 
 1. Put what it suggests in `completion/`, without any Minecraft class, so that
    unit tests can cover it. `Warps.kt` is the simplest example, `SackItems.kt`
-   one with a second argument.
+   one with a second argument. A command that takes an item filters
+   `ItemCatalogue` on a `Use`; `update-items` writes its file, so never edit
+   that by hand.
 2. Add it to `Feature`, with its commands. Its setting, its button on the
    settings screen and the hook on its commands all come from there.
 3. Add its case to `complete` in `platform/CommandTree.kt`; the compiler asks

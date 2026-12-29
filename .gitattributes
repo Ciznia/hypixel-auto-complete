@@ -7,3 +7,4 @@
 *.png binary
 
 flake.lock linguist-generated
+src/main/resources/**/completion/items.json linguist-generated

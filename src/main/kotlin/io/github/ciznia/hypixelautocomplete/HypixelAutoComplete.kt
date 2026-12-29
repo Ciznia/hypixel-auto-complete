@@ -1,6 +1,7 @@
 package io.github.ciznia.hypixelautocomplete
 
 import io.github.ciznia.hypixelautocomplete.command.SettingsCommand
+import io.github.ciznia.hypixelautocomplete.completion.ItemCatalogue
 import io.github.ciznia.hypixelautocomplete.config.Config
 import io.github.ciznia.hypixelautocomplete.platform.guarded
 import net.fabricmc.api.ClientModInitializer
@@ -22,6 +23,8 @@ object HypixelAutoComplete : ClientModInitializer {
     override fun onInitializeClient() {
         config = Config.load(configFile)
         guarded("Settings command", fallback = Unit) { SettingsCommand.register() }
+        // Takes long enough to skip a few frames, if left to the first completion
+        Thread.ofVirtual().start { ItemCatalogue.items }
         logger.info("Hypixel Auto Complete loaded, log level: {}", config.logLevel.id)
     }
 

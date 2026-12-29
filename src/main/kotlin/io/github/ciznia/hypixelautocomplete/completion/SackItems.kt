@@ -2,8 +2,8 @@ package io.github.ciznia.hypixelautocomplete.completion
 
 /** The items `/gfs` and `/getfromsacks` can take out of the sacks, including the ones a player doesn't have. */
 object SackItems {
-    /** One line of `sack-items.txt`: what to suggest, and the words that find it. */
-    private class Item(
+    /** What to suggest for an item, and the words that find it. */
+    private class SackItem(
         val suggestion: String,
         id: String,
     ) {
@@ -20,15 +20,19 @@ object SackItems {
 
     private val stackedBy16 = setOf("egg", "enchanted egg", "ender pearl", "enchanted ender pearl", "snowball", "spirit leap")
 
-    // Read at the first use rather than with the class, so a problem with the file only costs these completions
-    private val items by lazy {
-        val file = checkNotNull(SackItems::class.java.getResourceAsStream("sack-items.txt")) { "sack-items.txt is missing" }
-        file.bufferedReader().useLines { lines ->
-            lines
-                .filterNot { it.startsWith("#") }
-                .map { Item(suggestion = it.substringAfter(' '), id = it.substringBefore(' ')) }
-                .toList()
-        }
+    private val items by lazy { sackItems(ItemCatalogue.items) }
+
+    /** Suggests names, except for an item named like the ID of another one: Hypixel takes both, and could give that one. */
+    private fun sackItems(catalogue: List<Item>): List<SackItem> {
+        val inSacks = catalogue.filter { Use.SACK in it.uses }
+        val ids = inSacks.map { withSpaces(it.id.lowercase()) }.toSet()
+        return inSacks
+            .map { item ->
+                val id = item.id.lowercase()
+                val name = item.name.lowercase()
+                val isAnotherId = name != withSpaces(id) && name in ids
+                SackItem(suggestion = if (isAnotherId) id else name, id = id)
+            }.sortedBy { it.suggestion }
     }
 
     /**
@@ -58,7 +62,7 @@ object SackItems {
         return (usualAmounts.filter { it < most } + maxOf(most, 1)).map { it.toString() }
     }
 
-    private fun stackSize(item: Item) = if (item.suggestion in stackedBy16) 16 else 64
+    private fun stackSize(item: SackItem) = if (item.suggestion in stackedBy16) 16 else 64
 
     private fun withSpaces(text: String) = text.replace('_', ' ')
 }

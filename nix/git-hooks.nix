@@ -33,6 +33,12 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
         files = "\\.kts?$";
       };
 
+      # The item catalogue is one big file, written by update-items
+      check-added-large-files = {
+        enable = true;
+        excludes = ["/completion/items\\.json$"];
+      };
+
       # Strips git's autosquash prefixes (lazygit fixups) so the target subject is still checked
       convco = {
         enable = true;
@@ -50,7 +56,6 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
       "mixed-line-endings"
       "check-merge-conflicts"
       "check-case-conflicts"
-      "check-added-large-files"
       "check-json"
       "check-toml"
       "check-yaml"
