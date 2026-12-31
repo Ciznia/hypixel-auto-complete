@@ -93,7 +93,7 @@
             runtimeInputs = [pkgs.git pkgs.python3];
             text = ''
               cd "$(git rev-parse --show-toplevel)"
-              exec python3 -I ${./check-auctions.py}
+              exec python3 -I ${./check-auctions.py} "$@"
             '';
           });
         });

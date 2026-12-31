@@ -1,0 +1,45 @@
+name: Update items
+
+on:
+  schedule:
+    # The morning after the updates of SkyBlock, which come out on Tuesdays
+    - cron: "20 4 * * 3"
+      timezone: Europe/Paris
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: update-items
+
+jobs:
+  update:
+    name: Pull request with the new list
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # pushes the branch of the pull request; `main` refuses pushes
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Also when started by hand from another branch
+          ref: main
+          # The branch of an open pull request, and where it left main
+          fetch-depth: 0
+          # Only the last step may write
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - name: Download the list
+        run: nix run ./nix#update-items
+      # The pull request is still useful without these figures
+      - name: Compare it with the auctions
+        run: |
+          nix run ./nix#check-auctions > "$RUNNER_TEMP/report.txt" || : > "$RUNNER_TEMP/report.txt"
+          # The percentages, without the missing items that follow an empty line
+          sed '/^$/,$d' "$RUNNER_TEMP/report.txt" | tee "$RUNNER_TEMP/figures.txt"
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          .github/propose-items.sh "$RUNNER_TEMP/figures.txt"

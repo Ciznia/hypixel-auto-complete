@@ -3,6 +3,7 @@
 Only reads: `update-items` is what writes the list. Shows no seller and no auction ID.
 """
 
+import argparse
 import base64
 import gzip
 import http.client
@@ -20,6 +21,8 @@ PATH = "/v2/skyblock/auctions?page={}"
 CATALOGUE = Path("src/main/resources/io/github/ciznia/hypixelautocomplete/completion/items.json")
 ATTEMPTS = 6
 SHOWN = 20
+# Not 1, which any other failure gives, such as a download
+UNDER_MINIMUM = 3
 
 
 def download(connection, page):
@@ -134,6 +137,15 @@ def percentage(part, total):
 
 
 def main():
+    parser = argparse.ArgumentParser(prog="check-auctions", description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--minimum",
+        type=float,
+        metavar="PERCENT",
+        help=f"exit with {UNDER_MINIMUM} when fewer titles than this have a suggested name of their item",
+    )
+    minimum = parser.parse_args().minimum
+
     items = [item for item in json.loads(CATALOGUE.read_text())["items"] if "auction" in item.get("in", [])]
     if not items:
         sys.exit(f"{CATALOGUE} has no item to auction")
@@ -171,6 +183,10 @@ def main():
         print(f"\nMissing items, by number of auctions ({min(SHOWN, len(ranked))} of {len(ranked)}):")
         for item, titles in ranked[:SHOWN]:
             print(f"{len(titles):6}  {item.rstrip(';')}, such as \"{titles[0]}\"")
+
+    if minimum is not None and by_item * 100 / len(auctions) < minimum:
+        print(f"The list of items is under the minimum of {minimum:g} %", file=sys.stderr)
+        sys.exit(UNDER_MINIMUM)
 
 
 main()

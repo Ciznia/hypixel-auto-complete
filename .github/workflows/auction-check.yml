@@ -1,0 +1,45 @@
+name: Auction check
+
+on:
+  schedule:
+    - cron: "37 6 * * *"
+      timezone: Europe/Paris
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MINIMUM: 99.5
+
+jobs:
+  check:
+    name: List of items against the auctions
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # Fails here only when there is no percentage. The command already tries each page several
+      # times, so the waits are for a longer outage of Hypixel
+      - name: Download the auctions and compare
+        id: compare
+        run: |
+          for wait in 300 600 0; do
+            code=0
+            nix run ./nix#check-auctions -- --minimum "$MINIMUM" > report.txt || code=$?
+            # 3 is a real answer: the list is under the minimum
+            if [ "$code" = 0 ] || [ "$code" = 3 ]; then
+              { echo "\`\`\`text"; cat report.txt; echo "\`\`\`"; } | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "code=$code" >> "$GITHUB_OUTPUT"
+              exit
+            fi
+            sleep "$wait"
+          done
+          echo "::error title=No percentage today::The check itself failed, most likely the download from Hypixel. This says nothing about the list of items."
+          exit 1
+      - name: The list covers enough auctions
+        if: steps.compare.outputs.code == '3'
+        run: |
+          echo "::error title=The list of items is getting old::It covers less than $MINIMUM % of the auctions. The summary of this run has the items it misses. Run the 'Update items' workflow, or add the missing names to update-items.jq."
+          exit 1
