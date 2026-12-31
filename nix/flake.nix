@@ -87,6 +87,15 @@
             runtimeEnv.PROGRAM = ./update-items.jq;
             text = lib.readFile ./update-items.sh;
           });
+          # Compares the catalogue with the auctions running now, so its result changes without us: not a check either
+          check-auctions = app (pkgs.writeShellApplication {
+            name = "check-auctions";
+            runtimeInputs = [pkgs.git pkgs.python3];
+            text = ''
+              cd "$(git rev-parse --show-toplevel)"
+              exec python3 -I ${./check-auctions.py}
+            '';
+          });
         });
 
     checks = eachSystem ({gitHooks, ...} @ args: {
