@@ -112,7 +112,23 @@ another name than its usual one, it has one more line in `items.json`, only for
 `items.json` of the current folder, without changing it. It prints two
 percentages: the auctions whose title has any name the mod suggests, and the
 stricter one, those whose title has a name of the very item sold. Then come the
-items it misses most. It stops with an error if a download fails.
+items it misses most. It stops with an error if a download fails. With
+`-- --minimum 99.5`, it also exits with code 3 when the stricter percentage is
+lower.
+
+Two GitHub workflows keep the list up to date. Both can also be started by hand
+from the Actions tab:
+
+- `Update items` runs `update-items` every Wednesday at 4:20, Paris time, as
+  SkyBlock updates come out on Tuesdays. If the list changed, it opens a pull
+  request that says what changed, or updates the one already open. It never
+  merges. `CI` only starts on it once you choose "Approve workflows to run".
+- `Auction check` runs `check-auctions` every day at 6:37, Paris time, and fails
+  under 99.5 %. Its error says whether the list is too old or the download
+  failed.
+
+GitHub turns both off after 60 days without activity in the repository. The
+Actions tab has a button to turn them on again.
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
 enter the folder.
