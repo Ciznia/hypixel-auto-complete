@@ -80,6 +80,7 @@ nix run ./nix#client-26_2-auth    # the same, logged in to your account
 nix run ./nix#client-26_2-test    # play the game test, without a window
 nix run ./nix#update-deps         # after changing a dependency
 nix run ./nix#update-items        # download the list of items again
+nix run ./nix#check-auctions      # how many current auctions the list covers
 ```
 
 Each version in `minecraft-versions.json` has its own `client` commands. The
@@ -106,6 +107,12 @@ with its rarity at the end.
 `/ahs` searches the names written on the auctions. When an item is sold under
 another name than its usual one, it has one more line in `items.json`, only for
 `auction`. `update-items.jq` lists the few such names that neither source knows.
+
+`check-auctions` downloads the auctions running now and compares them with the
+`items.json` of the current folder, without changing it. It prints two
+percentages: the auctions whose title has any name the mod suggests, and the
+stricter one, those whose title has a name of the very item sold. Then come the
+items it misses most. It stops with an error if a download fails.
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
 enter the folder.
