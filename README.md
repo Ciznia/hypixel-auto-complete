@@ -16,11 +16,12 @@ starting from 26.2.
 
 ## Completions
 
-| Command                 | Completes                                                                                                                                       |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/warp`, `/warps`       | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type                          |
-| `/gfs`, `/getfromsacks` | the items that fit in the sacks, found by any word of their name or by their ID, then an amount, up to what fits in your inventory              |
-| `/bz`, `/bazaar`        | the items traded on the bazaar, found by any word of their name or by their ID; a level can be typed as a number, `looting 7` for `looting vii` |
+| Command                  | Completes                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/warp`, `/warps`        | the places you can warp to, including those you have not unlocked yet; other names such as `dhub` appear once you type                           |
+| `/gfs`, `/getfromsacks`  | the items that fit in the sacks, found by any word of their name or by their ID, then an amount, up to what fits in your inventory               |
+| `/bz`, `/bazaar`         | the items traded on the bazaar, found by any word of their name or by their ID; a level can be typed as a number, `looting 7` for `looting vii`  |
+| `/ahs`, `/auctionsearch` | the items players can sell in the auction house, pets included, found by any word of their name or by their ID; a level can be typed as a number |
 
 Commands of other servers keep their own completions.
 
@@ -51,6 +52,7 @@ The settings are in `config/hypixel-auto-complete.json`, in your game folder:
 | `warps`     | `true`  | the completions of `/warp` and `/warps`                          |
 | `sackItems` | `true`  | the completions of `/gfs` and `/getfromsacks`                    |
 | `bazaar`    | `true`  | the completions of `/bz` and `/bazaar`                           |
+| `auctions`  | `true`  | the completions of `/ahs` and `/auctionsearch`                   |
 
 `logLevel` sets what goes into the game's log, `logs/latest.log`. Each level
 includes the ones above it:
@@ -87,12 +89,23 @@ keeps your login tokens unencrypted in `~/.config/devauth`: never share that
 folder.
 
 The list of items, `items.json`, says where each item can be used: `sack`,
-`bazaar` or `craft`. Its data comes from Hypixel's public API and from
+`bazaar`, `craft` or `auction`. Its data comes from Hypixel's public API and
+from
 [NotEnoughUpdates](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)
 (MIT). `update-items` reports the items it leaves out because neither names
 them, and changes nothing when a download fails or misses many items. A
 product of the bazaar that nobody trades is a leftover, so it does not count as
 `bazaar`.
+
+Hypixel only says what can't be auctioned, so `auction` is worked out: an item
+counts unless it is soulbound, can't be auctioned or traded, or is sold on the
+bazaar. Hypixel's list misses the pets, potions, dyes, runes, most skins and
+some other items, so these come from NotEnoughUpdates, which describes an item
+with its rarity at the end.
+
+`/ahs` searches the names written on the auctions. When an item is sold under
+another name than its usual one, it has one more line in `items.json`, only for
+`auction`. `update-items.jq` lists the few such names that neither source knows.
 
 With [direnv](https://direnv.net), `direnv allow` loads the same shell when you
 enter the folder.

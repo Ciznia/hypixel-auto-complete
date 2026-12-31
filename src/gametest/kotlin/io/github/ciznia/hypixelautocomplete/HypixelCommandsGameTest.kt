@@ -38,6 +38,16 @@ object HypixelCommandsGameTest : FabricClientGameTest {
             context.runCommand("bz looting 7", complete = true)
             context.waitFor { HypixelLikeServer.received == "bz looting vii" }
 
+            // Found by a word in the middle, then by an ID, which the server must not get
+            context.runCommand("ahs cloak sw", complete = true)
+            context.waitFor { HypixelLikeServer.received == "ahs wither cloak sword" }
+            context.runCommand("auctionsearch WITHER_CLOAK", complete = true)
+            context.waitFor { HypixelLikeServer.received == "auctionsearch wither cloak sword" }
+
+            // A pet, without its level
+            context.runCommand("ahs tarant", complete = true)
+            context.waitFor { HypixelLikeServer.received == "ahs tarantula" }
+
             // The most that fits: 34 empty slots, and the room left in the stack of iron
             give(context, "stone", count = 1)
             give(context, "iron_ingot", count = 10)

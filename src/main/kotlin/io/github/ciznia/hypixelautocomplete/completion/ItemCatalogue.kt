@@ -14,13 +14,18 @@ enum class Use {
     SACK,
     BAZAAR,
     CRAFT,
+    AUCTION,
     ;
 
     /** How the file writes it. */
     val id = name.lowercase()
 }
 
-/** An item as Hypixel writes it: the ID `ENCHANTED_DIAMOND`, the name `Enchanted Diamond`. */
+/**
+ * An item as Hypixel writes it: the ID `ENCHANTED_DIAMOND`, the name `Enchanted Diamond`.
+ *
+ * Several can have the same ID, as the auction house sells some items under more than one name.
+ */
 class Item(
     val id: String,
     val name: String,

@@ -41,6 +41,16 @@ class CommandTreeTest {
     }
 
     @Test
+    fun `completes the items of the auction house`() {
+        assertEquals(listOf("wither cloak sword"), complete("ahs cloak sw", command = "ahs", argument = "param"))
+        val sameItem = complete("auctionsearch WITHER_CLOAK", command = "auctionsearch", argument = "param")
+        assertEquals(listOf("wither cloak sword"), sameItem)
+
+        // It takes the name of a player
+        assertEquals(listOf("Player"), complete("ah wither", command = "ah", argument = "param"))
+    }
+
+    @Test
     fun `keeps the completions of other commands and servers`() {
         assertEquals(listOf("Player"), complete("party ", command = "party", argument = "param"))
         assertEquals(listOf("Player"), complete("warp ", command = "warp", argument = "destination"))

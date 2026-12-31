@@ -25,6 +25,8 @@ internal object HypixelLikeServer {
             register(dispatcher, "warp")
             register(dispatcher, "gfs")
             register(dispatcher, "bz")
+            register(dispatcher, "ahs")
+            register(dispatcher, "auctionsearch")
         }
     }
 

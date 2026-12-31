@@ -1,5 +1,6 @@
 package io.github.ciznia.hypixelautocomplete
 
+import io.github.ciznia.hypixelautocomplete.config.Feature
 import io.github.ciznia.hypixelautocomplete.screen.SettingsScreen
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
@@ -13,23 +14,26 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
         val world = context.worldBuilder().adjustSettings { it.isAllowCommands = true }
         world.create().use {
             val fromServer = HypixelLikeServer.SUGGESTION
-            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley", ahs = "vanguard boots")
 
             context.clickSetting("Warps: ON")
-            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley")
+            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley", ahs = "vanguard boots")
 
             context.clickSetting("Completions: ON")
-            context.checkCompletions(warp = fromServer, gfs = fromServer, bz = fromServer)
+            context.checkCompletions(warp = fromServer, gfs = fromServer, bz = fromServer, ahs = fromServer)
 
             // The warps were off before, so they stay off
             context.clickSetting("Completions: OFF")
-            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley")
+            context.checkCompletions(warp = fromServer, gfs = "absolute ender pearl", bz = "valley", ahs = "vanguard boots")
 
             context.clickSetting("Warps: OFF")
-            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = "valley", ahs = "vanguard boots")
 
             context.clickSetting("Bazaar: ON")
-            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = fromServer)
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = fromServer, ahs = "vanguard boots")
+
+            context.clickSetting("Auctions: ON")
+            context.checkCompletions(warp = "arachne", gfs = "absolute ender pearl", bz = fromServer, ahs = fromServer)
         }
     }
 
@@ -37,6 +41,7 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
         warp: String,
         gfs: String,
         bz: String,
+        ahs: String,
     ) {
         runCommand("warp ", complete = true)
         waitFor { HypixelLikeServer.received == "warp $warp" }
@@ -45,6 +50,8 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
         // Few and short names: all of them make a list so wide that the mouse can be on it, which changes what Tab takes
         runCommand("bz va", complete = true)
         waitFor { HypixelLikeServer.received == "bz $bz" }
+        runCommand("ahs van", complete = true)
+        waitFor { HypixelLikeServer.received == "ahs $ahs" }
     }
 
     /** Also checks that the features can only be clicked while completions are on. */
@@ -66,7 +73,7 @@ object FeatureSwitchesGameTest : FabricClientGameTest {
     }
 
     private fun featureButtons(screen: SettingsScreen) =
-        screen.children().filterIsInstance<Button>().filter {
-            it.message.string.startsWith("Warps") || it.message.string.startsWith("Sack items") || it.message.string.startsWith("Bazaar")
+        screen.children().filterIsInstance<Button>().filter { button ->
+            Feature.entries.any { button.message.string.startsWith("${it.label}:") }
         }
 }
