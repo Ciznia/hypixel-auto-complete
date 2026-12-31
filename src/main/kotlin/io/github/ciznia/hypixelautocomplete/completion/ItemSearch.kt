@@ -17,6 +17,25 @@ fun List<SearchedItem>.search(typed: String): List<String> {
     return filter { it.matches(words) }.map { it.suggestion }
 }
 
+private val levels =
+    listOf("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii")
+        .withIndex()
+        .associate { (index, roman) -> roman to "${index + 1}" }
+
+/**
+ * The items with this [use], for a command that takes names only: IDs find an item, but are not suggested.
+ *
+ * One entry per name, as several items can share it.
+ */
+internal fun List<Item>.searchedByName(use: Use): List<SearchedItem> =
+    filter { use in it.uses }
+        .groupBy { it.name.lowercase() }
+        .map { (name, sameName) -> SearchedItem(name, listOf(name, withNumbers(name)) + sameName.map { it.id }) }
+        .sortedBy { it.suggestion }
+
+/** `looting vii` as `looting 7`. */
+private fun withNumbers(name: String) = name.split(' ').joinToString(" ") { levels[it] ?: it }
+
 /** A space before each word, so that finding the text also finds where a word starts. */
 private fun toWords(text: String) = " ${withSpaces(text.lowercase())}"
 

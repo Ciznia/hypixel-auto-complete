@@ -17,7 +17,7 @@ class ItemCatalogueTest {
     /** Written by a newer version of the mod, which knows more. */
     @Test
     fun `ignores the uses and fields it doesn't know`() {
-        val items = read("""{"id": "COAL", "name": "Coal", "in": ["auction", "sack", 3], "rarity": "common"}""")
+        val items = read("""{"id": "COAL", "name": "Coal", "in": ["museum", "sack", 3], "rarity": "common"}""")
 
         assertEquals(listOf("COAL Coal [SACK]"), items)
     }
@@ -51,7 +51,12 @@ class ItemCatalogueTest {
 
         val lines = checkNotNull(ItemCatalogue::class.java.getResource("items.json")).readText().lines()
         assertEquals(lines.count { it.trimStart().startsWith("""{"id":""") }, items.size)
-        assertEquals(items.map { it.id }.distinct().size, items.size)
+        assertEquals(items.map { it.id to it.name }.distinct().size, items.size)
+        // An item only has more lines for its other names in the auction house
+        (Use.entries - Use.AUCTION).forEach { use ->
+            val ids = items.filter { use in it.uses }.map { it.id }
+            assertEquals(ids.distinct(), ids, "items twice in $use")
+        }
         Use.entries.forEach { use -> assertTrue(items.any { use in it.uses }, "no item in $use") }
         val coloured = items.filter { '§' in it.name || "%%" in it.name }.map { it.name }
         assertTrue(coloured.isEmpty(), "names with colour codes: $coloured")

@@ -6,6 +6,7 @@ import com.mojang.brigadier.tree.ArgumentCommandNode
 import com.mojang.brigadier.tree.CommandNode
 import com.mojang.brigadier.tree.LiteralCommandNode
 import io.github.ciznia.hypixelautocomplete.HypixelAutoComplete
+import io.github.ciznia.hypixelautocomplete.completion.AuctionItems
 import io.github.ciznia.hypixelautocomplete.completion.BazaarItems
 import io.github.ciznia.hypixelautocomplete.completion.Completion
 import io.github.ciznia.hypixelautocomplete.completion.SackItems
@@ -23,6 +24,7 @@ object CommandTree {
             Feature.WARPS -> Completion(Warps.complete(typed))
             Feature.SACK_ITEMS -> SackItems.complete(typed, ::freeSpace)
             Feature.BAZAAR -> Completion(BazaarItems.complete(typed))
+            Feature.AUCTIONS -> Completion(AuctionItems.complete(typed))
         }
 
     @JvmStatic

@@ -29,7 +29,8 @@ class ConfigTest {
               "enabled": true,
               "warps": true,
               "sackItems": true,
-              "bazaar": true
+              "bazaar": true,
+              "auctions": true
             }
 
             """.trimIndent()
@@ -58,7 +59,7 @@ class ConfigTest {
     @Test
     fun `turns off one feature, and all of them without forgetting which`() {
         val withoutWarps = load("""{"warps": false}""")
-        assertEquals(listOf(Feature.SACK_ITEMS, Feature.BAZAAR), Feature.entries.filter(withoutWarps::isOn))
+        assertEquals(listOf(Feature.SACK_ITEMS, Feature.BAZAAR, Feature.AUCTIONS), Feature.entries.filter(withoutWarps::isOn))
 
         val allOff = withoutWarps.copy(enabled = false)
         assertTrue(Feature.entries.none(allOff::isOn))

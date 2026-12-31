@@ -11,4 +11,5 @@ enum class Feature(
     WARPS("warps", "Warps", listOf("warp", "warps")),
     SACK_ITEMS("sackItems", "Sack items", listOf("gfs", "getfromsacks")),
     BAZAAR("bazaar", "Bazaar", listOf("bz", "bazaar")),
+    AUCTIONS("auctions", "Auctions", listOf("ahs", "auctionsearch")),
 }
